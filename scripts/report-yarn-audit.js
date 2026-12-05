@@ -5,16 +5,42 @@ const records = readFileSync('yarn-audit.json', 'utf8')
 	.filter(Boolean)
 	.map((line) => JSON.parse(line));
 const summary = records.find((record) => record.type === 'auditSummary')?.data;
+const advisories = records
+	.filter((record) => record.type === 'auditAdvisory')
+	.map((record) => record.data.advisory);
 
 if (!summary?.vulnerabilities) {
 	throw new Error('yarn audit did not return a vulnerability summary.');
 }
 
+const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
+const directDependencies = new Set(
+	['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']
+		.flatMap((section) => Object.keys(packageJson[section] ?? {}))
+);
 const severityExitCodes = { info: 1, low: 2, moderate: 4, high: 8, critical: 16 };
 const { vulnerabilities } = summary;
 const severities = Object.keys(severityExitCodes);
 const count = (severity) => vulnerabilities[severity] ?? 0;
 const dependencies = summary.totalDependencies;
+const escapeCell = (value) => String(value).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+const advisoryLines = advisories.flatMap((advisory) =>
+	(advisory.findings ?? []).map((finding) => {
+		const directPackages = [
+			...new Set(
+				(finding.paths ?? [])
+					.map((path) => path.split('>')[0])
+					.filter((name) => directDependencies.has(name))
+			)
+		];
+
+		return `| ${escapeCell(advisory.severity)} | ${escapeCell(
+			`${advisory.module_name}@${finding.version}`
+		)} | ${escapeCell(directPackages.join(', ') || 'Not found in package.json')} | ${escapeCell(
+			advisory.title
+		)} |`;
+	})
+);
 
 if (!Number.isInteger(dependencies)) {
 	throw new Error('yarn audit did not return a dependency count.');
@@ -38,6 +64,14 @@ const lines = [
 	'| --- | ---: |',
 	...severities.map((severity) => `| ${severity} | ${count(severity)} |`),
 	`| **Total** | **${totalVulnerabilities}** |`,
+	'',
+	'### Findings',
+	'',
+	'| Severity | Packages | Direct dependency | Issue |',
+	'| --- | --- | --- | --- |',
+	...(advisoryLines.length > 0
+		? advisoryLines
+		: ['| - | - | - | No advisory details returned by Yarn. |']),
 	'',
 	`Audited ${dependencies} dependencies.`,
 	'INFO, LOW, and MODERATE findings are accepted; HIGH and CRITICAL findings block the workflow.',
