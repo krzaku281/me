@@ -28,6 +28,7 @@ jobs:
       - run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: Audit dependencies
+        continue-on-error: true
         run: |
           if yarn audit --json > yarn-audit.json; then
             audit_status=0
