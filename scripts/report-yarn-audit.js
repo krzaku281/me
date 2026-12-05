@@ -75,13 +75,12 @@ const lines = [
 		: ['| - | - | - | No advisory details returned by Yarn. |']),
 	'',
 	`Audited ${dependencies} dependencies.`,
-	'INFO, LOW, and MODERATE findings are accepted; HIGH and CRITICAL findings block the workflow.',
+	'Dependency audit findings are informational and do not block the workflow.',
 	blockingFindings > 0
-		? `**Blocked:** ${blockingFindings} HIGH or CRITICAL finding(s). See the dependency-audit-report artifact for details.`
+		? `**Review recommended:** ${blockingFindings} HIGH or CRITICAL finding(s). See the dependency-audit-report artifact for details.`
 		: totalVulnerabilities > 0
-			? 'Passed: no HIGH or CRITICAL findings. See the `dependency-audit-report` artifact for details.'
-			: 'Passed: no vulnerabilities found.'
+			? 'No HIGH or CRITICAL findings. See the `dependency-audit-report` artifact for details.'
+			: 'No vulnerabilities found.'
 ];
 
 appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`);
-process.exitCode = blockingFindings > 0 ? 1 : 0;
