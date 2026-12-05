@@ -61,13 +61,6 @@ const blockingFindings = count('high') + count('critical');
 const lines = [
 	'## Dependency vulnerability audit',
 	'',
-	'| Severity | Findings |',
-	'| --- | ---: |',
-	...severities.map((severity) => `| ${severity} | ${count(severity)} |`),
-	`| **Total** | **${totalVulnerabilities}** |`,
-	'',
-	'### Findings',
-	'',
 	'| Severity | Packages | Direct dependency | Issue |',
 	'| --- | --- | --- | --- |',
 	...(advisoryLines.length > 0
@@ -75,7 +68,6 @@ const lines = [
 		: ['| - | - | - | No advisory details returned by Yarn. |']),
 	'',
 	`Audited ${dependencies} dependencies.`,
-	'Dependency audit findings are informational and do not block the workflow.',
 	blockingFindings > 0
 		? `**Review recommended:** ${blockingFindings} HIGH or CRITICAL finding(s). See the dependency-audit-report artifact for details.`
 		: totalVulnerabilities > 0
