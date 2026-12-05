@@ -15,8 +15,9 @@ if (!summary?.vulnerabilities) {
 
 const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
 const directDependencies = new Set(
-	['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']
-		.flatMap((section) => Object.keys(packageJson[section] ?? {}))
+	['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'].flatMap(
+		(section) => Object.keys(packageJson[section] ?? {})
+	)
 );
 const severityExitCodes = { info: 1, low: 2, moderate: 4, high: 8, critical: 16 };
 const { vulnerabilities } = summary;
