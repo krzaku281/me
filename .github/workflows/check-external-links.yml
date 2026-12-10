@@ -1,0 +1,28 @@
+name: Check external links
+
+on:
+  schedule:
+    # GitHub cron is UTC; both hours cover CET/CEST. The script runs only at 12 in Warsaw.
+    - cron: '0 2,3 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-links-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check published pages and external links
+        run: node scripts/check-external-links.js

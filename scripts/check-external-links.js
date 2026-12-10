@@ -1,0 +1,178 @@
+import { appendFileSync } from 'node:fs';
+
+const SITE_URL = new URL('https://krzaku281.github.io/me/');
+const CONCURRENCY = 8;
+const MAX_ATTEMPTS = 3;
+const TIMEOUT_MS = 15_000;
+const USER_AGENT = 'Mozilla/5.0 (compatible; krzaku281-me-link-checker)';
+
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function isWarsawNoon() {
+	return (
+		new Intl.DateTimeFormat('en-GB', {
+			timeZone: 'Europe/Warsaw',
+			hour: '2-digit',
+			hourCycle: 'h23'
+		}).format(new Date()) === '12'
+	);
+}
+
+async function fetchWithRetry(url, method = 'GET') {
+	for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+		try {
+			const response = await fetch(url, {
+				method,
+				redirect: 'follow',
+				signal: AbortSignal.timeout(TIMEOUT_MS),
+				headers: { 'user-agent': USER_AGENT }
+			});
+			if (response.status !== 429 && response.status < 500) return response;
+			await response.body?.cancel();
+			if (attempt === MAX_ATTEMPTS) return response;
+		} catch (error) {
+			if (attempt === MAX_ATTEMPTS) {
+				const message = error instanceof Error ? error.message : String(error);
+				const reason =
+					error instanceof Error && error.cause instanceof Error
+						? `${message}: ${error.cause.message}`
+						: message;
+				throw new Error(`${method} ${url}: ${reason}`, { cause: error });
+			}
+		}
+		await delay(attempt * 1000);
+	}
+
+	throw new Error(`Unable to fetch ${url}`);
+}
+
+async function getText(url) {
+	const response = await fetchWithRetry(url);
+	if (!response.ok) {
+		await response.body?.cancel();
+		throw new Error(`${url}: HTTP ${response.status}`);
+	}
+	return response.text();
+}
+
+function decodeHtml(value) {
+	return value.replace(/&(amp|quot|#39|apos|lt|gt);/g, (entity) => {
+		const entities = {
+			'&amp;': '&',
+			'&quot;': '"',
+			'&#39;': "'",
+			'&apos;': "'",
+			'&lt;': '<',
+			'&gt;': '>'
+		};
+		return entities[entity];
+	});
+}
+
+function linksFrom(html, pageUrl, problems) {
+	const links = [];
+
+	for (const [, attributes] of html.matchAll(/<a\b([^>]*)>/gi)) {
+		const match = attributes.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+		const rawHref = match?.[1] ?? match?.[2] ?? match?.[3];
+		if (!rawHref) continue;
+
+		try {
+			const url = new URL(decodeHtml(rawHref), pageUrl);
+			if (!['http:', 'https:'].includes(url.protocol) || url.origin === SITE_URL.origin) continue;
+			url.hash = '';
+			links.push(url.href);
+		} catch {
+			problems.push(`Invalid link on ${pageUrl}: ${rawHref}`);
+		}
+	}
+
+	return links;
+}
+
+async function mapConcurrent(items, fn) {
+	let next = 0;
+	await Promise.all(
+		Array.from({ length: Math.min(CONCURRENCY, items.length) }, async () => {
+			while (next < items.length) {
+				const index = next++;
+				await fn(items[index]);
+			}
+		})
+	);
+}
+
+async function checkLink(url) {
+	let response = await fetchWithRetry(url, 'HEAD');
+	if ([403, 405, 501].includes(response.status)) {
+		await response.body?.cancel();
+		response = await fetchWithRetry(url);
+	}
+	const status = response.status;
+	await response.body?.cancel();
+	return status;
+}
+
+async function main() {
+	if (process.env.GITHUB_EVENT_NAME === 'schedule' && !isWarsawNoon()) {
+		console.log('Skipping the UTC schedule slot outside 12:00 Europe/Warsaw.');
+		return;
+	}
+
+	const problems = [];
+	const sitemapUrl = new URL('sitemap.xml', SITE_URL);
+	const sitemap = await getText(sitemapUrl);
+	const pages = [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map(([, loc]) =>
+		decodeHtml(loc.trim())
+	);
+	if (pages.length === 0) throw new Error(`No page URLs found in ${sitemapUrl}`);
+
+	const externalLinks = new Set();
+	await mapConcurrent(pages, async (page) => {
+		try {
+			const url = new URL(page);
+			if (url.origin !== SITE_URL.origin || !url.pathname.startsWith(SITE_URL.pathname)) {
+				problems.push(`Unexpected sitemap URL: ${page}`);
+				return;
+			}
+			const html = await getText(url);
+			for (const link of linksFrom(html, url, problems)) externalLinks.add(link);
+		} catch (error) {
+			problems.push(`Page check failed: ${error instanceof Error ? error.message : error}`);
+		}
+	});
+
+	const results = [];
+	await mapConcurrent([...externalLinks], async (url) => {
+		try {
+			const status = await checkLink(url);
+			results.push({ url, status });
+			if (status >= 400) problems.push(`External link returned HTTP ${status}: ${url}`);
+		} catch (error) {
+			problems.push(error instanceof Error ? error.message : String(error));
+		}
+	});
+
+	const lines = [
+		'## External link check',
+		'',
+		`Checked ${pages.length} published pages and ${externalLinks.size} unique external links.`,
+		...(results.length
+			? [
+					'',
+					'| Status | URL |',
+					'| --- | --- |',
+					...results.map(({ url, status }) => `| ${status} | ${url} |`)
+				]
+			: []),
+		...(problems.length
+			? ['', '### Problems', ...problems.map((problem) => `- ${problem}`)]
+			: ['No problems found.'])
+	];
+	const report = `${lines.join('\n')}\n`;
+	console.log(report);
+	if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+	if (problems.length) process.exitCode = 1;
+}
+
+await main();
