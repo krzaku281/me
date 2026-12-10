@@ -124,6 +124,13 @@ analysis. The workflow sets `BASE_PATH` and `SITE_ORIGIN` from the Pages setting
 Optional analytics: set `goatcounter` in `src/lib/site.ts` (or `GOATCOUNTER_URL` at build time)
 to a GoatCounter endpoint. It uses no cookies.
 
+## Scheduled checks
+
+The `check-external-links` workflow checks links on the published pages every Saturday at
+12:00 Europe/Warsaw. It follows the sitemap, checks each unique external link, and reports
+failures in the Actions run summary. GitHub cron uses UTC, so the workflow accounts for
+daylight-saving time. It can also be started manually from the Actions tab.
+
 ## License
 
 [MIT](LICENSE)
