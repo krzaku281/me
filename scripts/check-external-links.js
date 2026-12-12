@@ -8,13 +8,13 @@ const USER_AGENT = 'Mozilla/5.0 (compatible; krzaku281-me-link-checker)';
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function isWarsawNoon() {
+function isWarsawRunHour() {
 	return (
 		new Intl.DateTimeFormat('en-GB', {
 			timeZone: 'Europe/Warsaw',
 			hour: '2-digit',
 			hourCycle: 'h23'
-		}).format(new Date()) === '12'
+		}).format(new Date()) === '04'
 	);
 }
 
@@ -114,8 +114,8 @@ async function checkLink(url) {
 }
 
 async function main() {
-	if (process.env.GITHUB_EVENT_NAME === 'schedule' && !isWarsawNoon()) {
-		console.log('Skipping the UTC schedule slot outside 12:00 Europe/Warsaw.');
+	if (process.env.GITHUB_EVENT_NAME === 'schedule' && !isWarsawRunHour()) {
+		console.log('Skipping the UTC schedule slot outside 04:00-04:59 Europe/Warsaw.');
 		return;
 	}
 
