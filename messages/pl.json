@@ -1,7 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"site": {
-		"description": "Programista, biegacz i wieczny odkrywca. Witaj na mojej stronie."
+		"description": "Między namysłem, biegiem a pracą własnych rąk. Witaj na mojej stronie."
 	},
 	"ui": {
 		"skip": "Przejdź do treści",
@@ -30,30 +30,30 @@
 	"page": {
 		"home": {
 			"title": "Start",
-			"lead": "Programista, biegacz i wieczny odkrywca. Witaj na mojej stronie.",
-			"intro": "Rozejrzyj się i sprawdź, jak szybko działa ta strona. Każda podstrona otwiera się praktycznie od razu, a czas jej ładowania zobaczysz na dole ekranu."
+			"lead": "Między namysłem, biegiem a pracą własnych rąk. Witaj na mojej stronie.",
+			"intro": "Cała strona jest zaprojektowana z myślą o maksymalnej lekkości i błyskawicznym działaniu. Przejścia między podstronami trwają ułamki sekund, a dokładny czas ładowania sprawdzisz na dole ekranu."
 		},
 		"about": {
 			"title": "O mnie",
-			"lead": "Programista, biegacz, mąż i tata, ciekawy całej głębi świata.",
+			"lead": "Biegacz, myśliciel, mąż i tata, ciekawy prawdy i sensu tego świata.",
 			"body": {
-				"p1": "Z zawodu jestem programistą, ale moje zainteresowania sięgają daleko poza ekran komputera. Najbliżej mi do ideału człowieka renesansu: ciekawi mnie wiele aspektów rzeczywistości i w wielu dziedzinach potrafię się odnaleźć, od technologii, przez sport, po rozwój duchowy.",
-				"p2": "Duży wpływ na to, kim jestem, miała moja historia. Jak wielu milenialsów wyniosłem z domu rodzinnego trudności, z którymi musiałem zmierzyć się w dorosłym życiu. To właśnie one popchnęły mnie do pracy nad sobą. Bez tych doświadczeń pewnie nie zaszedłbym tak daleko w rozwoju i nie zrozumiałbym tak dobrze siebie i świata wokół.",
-				"p3": "Jestem mężem i ojcem dwóch chłopaków. Rodzina jest dla mnie codzienną szkołą: wiele uczę się od żony i synów, a razem tworzymy dom, w którym dobrze się ze sobą czujemy. Staramy się nawzajem dodawać sobie wiatru w skrzydła, żeby każde z nas mogło wzlecieć na wyżyny swoich możliwości.",
-				"p4": "Na tej stronie znajdziesz moją drogę przez edukację, sport, rozwój osobisty i budowę domu z bala. Zapraszam do lektury."
+				"p1": "Moje życie zawodowe najczęściej kręciło się wokół programowania, jednak moje zainteresowania sięgają daleko poza świat kodu. Poruszam się po bardzo różnych dziedzinach i w każdej z nich potrafię się odnaleźć, od nowych technologii i pracy własnych rąk, przez sport wytrzymałościowy, aż po filozofię i rozwój duchowy.",
+				"p2": "Duży wpływ na to, kim dziś jestem, miała moja historia. Podobnie jak wielu milenialsów, wyniosłem z domu rodzinnego bagaż trudności, z którym musiałem zmierzyć się w dorosłym życiu. To właśnie te trudności stały się impulsem do pracy nad sobą. Bez tych doświadczeń nie wykonałbym tak głębokiej pracy i nie zrozumiałbym tak dobrze samego siebie.",
+				"p3": "Jestem mężem i ojcem dwóch chłopaków. Rodzina jest dla mnie codzienną szkołą: wiele uczę się od żony i synów, a razem tworzymy dom, w którym po prostu dobrze się ze sobą czujemy. Staramy się nawzajem dodawać sobie wiatru w skrzydła, żeby każde z nas mogło rozwijać to, co w nim najlepsze.",
+				"p4": "Na tej stronie znajdziesz moją drogę przez edukację, sport, rozwój osobisty oraz budowę domu z bala. Zapraszam do czytania."
 			}
 		},
 		"technician": {
 			"title": "Technik",
-			"lead": "Technikum Ekonomiczne w Kępnie i tytuł technika ekonomisty.",
+			"lead": "Technikum Ekonomiczne w Kępnie oraz tytuł technika ekonomisty.",
 			"facts": {
 				"school": "ZSP nr 1 w Kępnie",
 				"title": "technik ekonomista"
 			},
 			"body": {
-				"p1": "Wybór szkoły średniej nie był w pełni moją decyzją. Nie wiedziałem jeszcze wtedy, w którą stronę chcę pójść, dlatego posłuchałem rodziców i wybrałem technikum. Taka szkoła dawała mi dwie rzeczy jednocześnie: maturę, czyli przepustkę na studia, oraz konkretny zawód. Zamiast samej wiedzy ogólnej mogłem wynieść z niej praktyczne umiejętności, z którymi łatwiej odnaleźć się na rynku pracy. Z perspektywy czasu uważam, że była to rozsądna decyzja.",
-				"p2": "Technikum Ekonomiczne w Zespole Szkół Ponadgimnazjalnych nr 1 w Kępnie uchodziło wówczas za najbardziej prestiżowy kierunek w regionie. Szły za tym wysoki poziom nauczania i wymagająca, zaangażowana kadra nauczycieli. Efekty było widać w wynikach uczniów: wielu z nich startowało w konkursach i olimpiadach rangi krajowej. Również ja brałem w nich udział i zostałem finalistą Turnieju Wiedzy i Umiejętności Handlowo-Menedżerskich.",
-				"p3": "Zwieńczeniem czterech lat nauki był egzamin zawodowy, dzięki któremu uzyskałem tytuł technika ekonomisty. Jako finalista turnieju byłem zwolniony z części pisemnej egzaminu. Zdałem też maturę na tyle dobrze, że drzwi do najlepszych uczelni stanęły przede mną otworem. Poza dyplomem technikum nauczyło mnie systematycznej pracy i pokazało, że rzetelne przygotowanie przekłada się na wyniki. Ten nawyk towarzyszył mi na każdym kolejnym etapie edukacji."
+				"p1": "Wybór szkoły średniej nie był w pełni moją decyzją. Nie wiedziałem jeszcze wtedy, w którą stronę chcę pójść, dlatego posłuchałem rodziców i postawiłem na technikum. Taka szkoła dawała dwie rzeczy jednocześnie: maturę, czyli przepustkę na studia, oraz konkretny zawód. Zamiast samej teorii mogłem wynieść z niej praktyczne umiejętności, z którymi łatwiej odnaleźć się na rynku pracy. Z perspektywy czasu widzę, że był to bardzo rozsądny krok.",
+				"p2": "Technikum Ekonomiczne w Zespole Szkół Ponadgimnazjalnych nr 1 w Kępnie uchodziło wówczas za najbardziej prestiżowy kierunek w regionie. Szedł za tym wysoki poziom nauczania oraz wymagająca, zaangażowana kadra nauczycieli. Efekty było widać w wynikach uczniów: wielu z nich startowało w konkursach i olimpiadach rangi krajowej. Również ja próbowałem swoich sił w takich zmaganiach i zostałem finalistą Turnieju Wiedzy i Umiejętności Handlowo-Menedżerskich.",
+				"p3": "Zwieńczeniem czterech lat nauki był egzamin zawodowy, dzięki któremu uzyskałem tytuł technika ekonomisty. Jako finalista turnieju byłem zwolniony z jego części pisemnej. Zdałem też maturę na tyle dobrze, że mogłem celować w mocne uczelnie. Poza dyplomem technikum nauczyło mnie systematycznej pracy i pokazało, że rzetelne przygotowanie przekłada się na wyniki. Ten nawyk towarzyszył mi na każdym kolejnym etapie edukacji."
 			}
 		},
 		"engineer": {
@@ -63,10 +63,10 @@
 				"field": "informatyka"
 			},
 			"body": {
-				"p1": "Droga na informatykę nie była prosta. Zanim na nią trafiłem, próbowałem sił na dwóch innych kierunkach, ale żaden z nich do mnie nie pasował. Decydujący okazał się mój przyjaciel Dawid, z którym od gimnazjum, przez technikum, wiele naszych dróg biegło wspólnie. To on przekonał mnie, że informatyka jest stworzona dla mojego sposobu myślenia. Uprzedzał, że przez cztery lata będę musiał mocno się sprężyć, żeby wyjść z tej podróży zwycięsko, ale obiecywał, że na końcu będę robił to, co lubię, a praca zawodowa będzie mi dawała radość.",
-				"p2": "Jego przepowiednia się sprawdziła. Przez cztery lata byłem całkowicie skupiony na nauce. Chciałem skończyć studia w terminie i zdobyć przy tym jak najwięcej wiedzy i umiejętności, by wejść na rynek pracy jako młody, wyspecjalizowany rzemieślnik, gotowy tworzyć rzeczy na wysokim poziomie. Moim rzemiosłem stało się jednak rzemiosło nowoczesne: programowanie.",
-				"p3": "Politechnika Wrocławska dawała dużo przestrzeni, by stać się inżynierem w pełnym znaczeniu tego słowa. Dobrze pamiętam profesora logiki z pierwszego roku, który powtarzał nam, że inżynier to twórca. Słowo to wywodzi się od łacińskiego ingenium, czyli pomysłowości i talentu twórczego, a profesor oczekiwał od nas, że będziemy twórczy. W czasie studiów poznałem wiele wybitnych umysłów, ale poprzeczka wisiała wysoko: z około stu osób, które zaczynały ze mną studia, w terminie do egzaminu dyplomowego dotarło kilkanaście. Pracą dyplomową był projekt programistyczny, czyli działające oprogramowanie zamiast opracowania teoretycznego.",
-				"p4": "Studia dały mi bardzo solidne przygotowanie do pracy programisty. Podstawy zdobyte na politechnice pozwoliły mi pewnie wejść na rynek i zbudować na nim mocną pozycję. Dzięki temu brałem udział w międzynarodowych projektach przy bardzo złożonych aplikacjach i odgrywałem w nich ważne role techniczne."
+				"p1": "Droga na informatykę nie była prosta. Zanim na nią trafiłem, próbowałem sił na dwóch innych kierunkach, ale żaden z nich do mnie nie pasował. Decydujący okazał się mój przyjaciel Dawid, z którym od gimnazjum i technikum pokonałem wiele wspólnych ścieżek. To on przekonał mnie, że informatyka jest stworzona dla mojego sposobu myślenia. Uprzedzał, że przez cztery lata będę musiał mocno się sprężyć, żeby wyjść z tego obronną ręką, ale obiecywał, że na końcu będę robił to, co lubię, a praca zawodowa będzie mi dawała radość.",
+				"p2": "Jego przepowiednia się sprawdziła. Przez cztery lata byłem mocno skupiony na nauce. Chciałem obronić się w terminie i wynieść ze studiów jak najwięcej praktycznych umiejętności, żeby wejść na rynek pracy jako dobrze przygotowany rzemieślnik. Z czasem okazało się, że moim głównym fachem będzie właśnie nowoczesne rzemiosło: programowanie.",
+				"p3": "Politechnika Wrocławska dawała dużo przestrzeni, by stać się inżynierem w pełnym znaczeniu tego słowa. Dobrze pamiętam profesora logiki z pierwszego roku, który powtarzał, że inżynier to twórca. Słowo to wywodzi się od łacińskiego ingenium, oznaczającego pomysłowość i talent, a profesor oczekiwał od nas nieszablonowego myślenia. W czasie studiów poznałem wiele wybitnych umysłów, jednak poprzeczka wisiała wysoko: z około stu osób zaczynających ze mną rok, do terminowego dyplomu dotarło kilkanaście. Moją pracą dyplomową był projekt programistyczny: działające oprogramowanie zamiast czystej teorii.",
+				"p4": "Studia dały mi bardzo solidne przygotowanie do pracy programisty. Podstawy zdobyte na politechnice pozwoliły mi pewnie wejść na rynek i zbudować na nim stabilną pozycję. Dzięki temu brałem udział w międzynarodowych projektach, pracując nad bardzo złożonymi aplikacjami i odgrywając w nich ważne role techniczne."
 			}
 		},
 		"mensa": {
@@ -76,66 +76,67 @@
 				"role": "członek stowarzyszenia"
 			},
 			"body": {
-				"p1": "Członkostwo w Mensie wiąże się dla mnie z historią, która nauczyła mnie więcej niż sam wynik testu. Pokazała mi, jak bardzo to, co jemy, wpływa na sprawność naszego myślenia.",
-				"p2": "Do Mensy dostałem się dopiero za trzecim razem i chyba właśnie tak miało być. Pierwszy raz podszedłem do testu w czasie studiów, około 2011 roku. Zabrakło mi niewiele do progu, ale to wystarczyło, żebym na długie lata porzucił myśl o kolejnych próbach. Wróciłem do niej dopiero w 2021 roku, gdy byłem na dość specyficznej diecie. Tym razem test poszedł mi jednak gorzej niż za pierwszym podejściem.",
-				"p3": "To doświadczenie dało mi do myślenia. Zacząłem zgłębiać, czym właściwie powinniśmy się odżywiać, i w kolejnych latach całkowicie zmieniłem sposób jedzenia, przechodząc niemal na drugi biegun. W 2025 roku podszedłem do testu po raz trzeci i tym razem zakwalifikowałem się z nawiązką. Nie traktuję tego jako dowodu naukowego, ale na własnym przykładzie przekonałem się, że dieta może realnie wpływać na to, jak pracuje nasz umysł.",
-				"p4": "Wiem, że takie wyróżnienie łatwo odebrać jako powód do przechwałek. W czasach szkolnych pewnie tak by było, bo moje ego było wtedy znacznie większe. Z czasem wnikliwe przyglądanie się własnemu życiu i wnioski wyciągane z kolejnych doświadczeń pozwoliły mi wyraźnie je zmniejszyć. Członkostwo w Mensie jest dla mnie przede wszystkim pamiątką tej drogi i przypomnieniem, jak wiele zależy od tego, jak dbamy o siebie na co dzień."
+				"p1": "Członkostwo w Mensie wiąże się dla mnie z historią, która nauczyła mnie więcej niż sam wynik testu. Pokazała mi wyraźnie, jak bardzo to, co jemy, wpływa na sprawność naszego myślenia.",
+				"p2": "Do Mensy dostałem się dopiero za trzecim razem i chyba właśnie tak miało być. Pierwszy raz podszedłem do testu w czasie studiów, około 2011 roku. Zabrakło mi niewiele do progu, ale to wystarczyło, żebym na długie lata porzucił myśl o kolejnych próbach. Wróciłem do niej dopiero w 2021 roku, gdy byłem na dość specyficznej diecie. Tym razem test poszedł mi jednak gorzej niż dekadę wcześniej.",
+				"p3": "To doświadczenie dało mi do myślenia. Zacząłem zgłębiać, czym właściwie powinniśmy się odżywiać, i z czasem całkowicie zmieniłem sposób jedzenia, przechodząc niemal na drugi biegun. W 2025 roku podszedłem do testu po raz trzeci i tym razem zakwalifikowałem się z nawiązką. Nie traktuję tego jako dowodu naukowego, ale na własnym przykładzie przekonałem się, że dieta może realnie wpływać na to, jak pracuje nasz umysł.",
+				"p4": "Dla mnie najważniejsza w tej historii jest sama droga i to, czego nauczyła mnie o własnym organizmie. Codzienne nawyki mają większe znaczenie, niż często zakładamy. Samo członkostwo jest tu tylko dopiskiem do szerszego procesu dbania o siebie."
 			}
 		},
 		"club": {
 			"title": "Klub",
 			"lead": "KS Gepard Kępno: biegowa drużyna z Kępna, założona w 2015 roku.",
 			"body": {
-				"p1": "Historia naszego klubu sięga czasów, gdy bieganie przeżywało w Polsce prawdziwy boom. Nasza grupa znajomych również dała się porwać tej fali, a 21 czerwca 2015 roku postanowiliśmy założyć własny, lokalny klub. Chcieliśmy stworzyć społeczność, w której wspólnie cieszymy się bieganiem i przesuwamy granice własnych możliwości. Tak powstał KS Gepard Kępno. Nazwę wymyśliliśmy we czterech: Rafał, Dominik, Damian i ja.",
-				"p2": "Każdy z założycieli wniósł coś własnego w rozkręcenie klubu i w to, by przetrwał próbę czasu. Przez lata skład naturalnie się zmieniał, a do klubu dołączyło wielu równie pozytywnie nakręconych biegaczy, którzy swoją osobowością i zaangażowaniem napędzali jego rozwój. Razem startujemy w zawodach, wzajemnie się motywujemy i raz po raz poprawiamy rekordy życiowe. Wielokrotnie wygrywaliśmy też klasyfikacje drużynowe.",
-				"p3": "Dzięki wszystkim członkom udało nam się stworzyć świetne miejsce do biegania i rozwijania pasji. Każdy może się tu odnaleźć niezależnie od poziomu, czuje się rozumiany przez resztę grupy i zawsze może liczyć na wsparcie. Gdy pojawia się problem albo pytanie, chętnie dzielimy się doświadczeniem i pomagamy sobie nawzajem w osiąganiu osobistych celów biegowych. Klub działa nieprzerwanie od 2015 roku i skupia kilkunastu biegaczy."
+				"p1": "Historia klubu sięga czasów, gdy bieganie przeżywało w Polsce prawdziwy boom. Nasza grupa znajomych również dała się porwać tej fali i 21 czerwca 2015 roku postanowiliśmy założyć własny, lokalny klub. Chcieliśmy po prostu wspólnie cieszyć się bieganiem i przekraczać własne granice. Tak powstał KS Gepard Kępno, a trzon zespołu utworzyliśmy we czterech jako jego pierwsi członkowie: Rafał, Dominik, Damian i ja.",
+				"p2": "Każdy z założycieli wniósł coś własnego w budowanie klubu i sprawił, że przetrwał on próbę czasu. Przez lata skład naturalnie się zmieniał, a do drużyny dołączyło wielu biegaczy z podobną pasją, którzy swoją energią i zaangażowaniem nadawali jej tempa. Razem startujemy w zawodach, wzajemnie się motywujemy i regularnie poprawiamy rekordy życiowe. Wielokrotnie wygrywaliśmy też klasyfikacje drużynowe.",
+				"p3": "Dzięki wszystkim członkom udało nam się zbudować świetne miejsce do biegania i rozwijania pasji. Każdy może się tu odnaleźć bez względu na poziom, czuje się zrozumiany i zawsze może liczyć na wsparcie grupy. Gdy pojawia się problem albo pytanie, dzielimy się doświadczeniem i pomagamy sobie w osiąganiu osobistych celów. Klub działa nieprzerwanie od 2015 roku i skupia kilkunastu biegaczy."
 			}
 		},
 		"running": {
 			"title": "Bieganie",
-			"lead": "Od półmaratonu po dwóch tygodniach treningów do kolejnych rekordów życiowych.",
+			"lead": "Od półmaratonu po dwóch tygodniach treningu po kolejne rekordy życiowe.",
 			"body": {
-				"p1": "W czasach szkolnych byłem bardzo wysportowany. Świadczą o tym medale z zawodów lekkoatletycznych na szczeblu regionalnym, zdobywane głównie w biegu na 100 metrów i w skoku w dal. Po szkole zaczęło mi jednak brakować ruchu. Kiedy uzyskałem tytuł inżyniera, bieganie przeżywało akurat ogromną popularność, więc i ja dałem się porwać tej fali.",
-				"p2": "Moim pierwszym startem był Cross Ostrzeszowski, dobrze znany w regionie półmaraton, który przebiegłem zaledwie po dwóch tygodniach treningów. Tak, to nie pomyłka. Przed startem obawiałem się dosłownie wszystkiego: czy jestem profesjonalnie ubrany, czy wytrzymam tempo i czy w ogóle dam radę. Szybko kupiłem więc buty do biegania, zegarek z pomiarem tętna i strój, dzięki czemu na starcie czułem się pewnie. Na mecie zegar pokazał 1:43:25, co jak na tak krótkie przygotowanie było świetnym wynikiem. Zapał nie mijał. Po pięciu miesiącach treningów wystartowałem w pierwszym maratonie w życiu i ukończyłem go w czasie 3:08:48. Ten wynik z debiutu do dziś pozostaje moim rekordem, więc wciąż mam z czym się zmierzyć.",
-				"p3": "Po pierwszym sezonie szybkich postępów zabrakło mi przemyślanego planu treningowego i na dłuższy czas utknąłem w miejscu. Postanowiłem więc skorzystać z opieki trenera. Ta współpraca zaowocowała nowymi rekordami życiowymi na 5 i 10 kilometrów w 2020 roku.",
+				"p1": "W czasach szkolnych byłem bardzo wysportowany. Potwierdzają to medale z zawodów lekkoatletycznych na szczeblu regionalnym, zdobywane głównie w biegu na 100 metrów i w skoku w dal. Po szkole zaczęło mi jednak brakować ruchu. Kiedy uzyskałem tytuł inżyniera, bieganie przeżywało akurat ogromną popularność i ja również dałem się temu porwać.",
+				"p2": "Moim pierwszym startem był Cross Ostrzeszowski, dobrze znany w regionie półmaraton, który pobiegłem po zaledwie dwóch tygodniach treningów. Tak, to nie pomyłka. Przed startem obawiałem się dosłownie wszystkiego: czy jestem profesjonalnie ubrany, czy wytrzymam tempo i czy w ogóle dam radę. Szybko kupiłem więc buty do biegania, zegarek z pomiarem tętna i strój, dzięki czemu na starcie czułem się pewnie. Na mecie zegar pokazał 1:43:25, co jak na tak krótkie przygotowanie było świetnym wynikiem. Zapał nie mijał. Po pięciu miesiącach przygotowań wystartowałem w pierwszym maratonie w życiu i ukończyłem go w czasie 3:08:48. Ten wynik z debiutu do dziś pozostaje moim rekordem, więc wciąż mam z czym się zmierzyć.",
+				"p3": "Po pierwszym sezonie szybkich postępów zabrakło mi przemyślanego planu i na dłuższy czas utknąłem w miejscu. Postanowiłem więc skorzystać z opieki trenera. Ta współpraca zaowocowała nowymi rekordami życiowymi na 5 i 10 kilometrów w 2020 roku.",
 				"p4": "Bywały też dłuższe okresy, w których sprawy osobiste musiały wziąć górę nad pasją do biegania, a treningi schodziły na dalszy plan.",
-				"p5": "Chcąc lepiej zrozumieć zasady treningu, ukończyłem kurs w Polskiej Akademii Kultury i Sportu i uzyskałem tytuł instruktora rekreacji ruchowej ze specjalnością bieganie. Kurs dał mi zupełnie nowe spojrzenie na ten sport. Od tamtej pory sam planuję swoje przygotowania, a do tego prowadziłem treningi mojego syna, który również odkrył w sobie pasję do biegania."
+				"p5": "Chcąc lepiej zrozumieć zasady treningu, ukończyłem kurs w Polskiej Akademii Kultury i Sportu i uzyskałem tytuł instruktora rekreacji ruchowej ze specjalnością bieganie. Zdobyta tam wiedza dała mi zupełnie nowe spojrzenie na ten sport. Od tamtej pory sam planuję swoje przygotowania, a dodatkowo prowadzę treningi syna, który również odkrył w sobie pasję do biegania."
 			}
 		},
 		"prana": {
 			"title": "Prana",
 			"lead": "Uzdrawianie Praniczne w Centrum Uzdrawiania Pranicznego w Częstochowie.",
 			"body": {
-				"p1": "Przed osiągnięciem lat chrystusowych mocno obudziła się we mnie potrzeba rozwoju osobistego. W zasadzie towarzyszyła mi przez całe wcześniejsze życie: zawsze zadawałem sobie pytania o sens istnienia, o to, skąd pochodzimy i dokąd zmierzamy. Szukałem odpowiedzi, rozmyślając nad religią, śmiercią i odległą historią ludzkości.",
-				"p2": "Ta potrzeba zaprowadziła mnie na kursy Uzdrawiania Pranicznego w Częstochowie. W ciągu roku ukończyłem pięć szkoleń o różnym stopniu zaawansowania. Był to czas głębokiej wewnętrznej przemiany i oczyszczenia, który wyraźnie zmienił moje postrzeganie rzeczywistości. Uczestnicy kursów nocowali na miejscu, więc wieczorami, poza głównymi zajęciami, spotykaliśmy się na dodatkowych praktykach, rozmowach i wymianie doświadczeń. Te wieczory jeszcze bardziej pogłębiały nasze rozumienie pracy z energią i otwierały umysły.",
+				"p1": "Przed osiągnięciem lat chrystusowych mocno obudziła się we mnie potrzeba rozwoju osobistego. Pytania o sens towarzyszyły mi zresztą przez całe wcześniejsze życie: zawsze dociekałem sensu istnienia, tego, skąd pochodzimy i dokąd zmierzamy. Szukałem odpowiedzi, rozmyślając nad religią, śmiercią i odległą historią ludzkości.",
+				"p2": "Ta potrzeba zaprowadziła mnie na kursy Uzdrawiania Pranicznego w Częstochowie. W ciągu roku ukończyłem pięć szkoleń o różnym stopniu zaawansowania. Był to czas głębokiej przemiany i oczyszczenia, który wyraźnie zmienił moje postrzeganie rzeczywistości. Uczestnicy nocowali na miejscu, więc wieczorami, poza głównymi zajęciami, spotykaliśmy się na dodatkowych praktykach, rozmowach i wymianie doświadczeń. Te spotkania jeszcze bardziej pogłębiały rozumienie pracy z energią i pozwalały spojrzeć na wiele rzeczy z szerszej perspektywy.",
 				"p3": "Ten intensywny okres zbiegł się z wieloma zmianami w moim życiu osobistym, które na pewien czas oddaliły mnie od nowo poznanej grupy.",
-				"p4": "Dopiero po pięciu latach byłem gotowy, by wrócić i ponownie spotkać się z prowadzącym, Jerzym Oparą. Okazało się, że z dawnej grupy zostało niewiele osób, głównie trzon, który organizuje i tworzy częstochowską społeczność. Większość uczestników była dla mnie nowa.",
-				"p5": "Każde takie spotkanie to okazja, by poznać wielu ciekawych ludzi. W rozmowach w kuluarach dzielimy się wrażeniami i różnymi spojrzeniami na własną drogę rozwoju. Za każdym razem przekonuję się, jak wartościowe znajomości można tam nawiązać i jak wiele można usłyszeć o zupełnie nowych formach pracy z energią."
+				"p4": "Dopiero po pięciu latach byłem gotowy, by wrócić i ponownie spotkać się z prowadzącym, {link}. Z dawnej ekipy zostało już niewiele osób, głównie trzon, który tworzy i organizuje tamtejszą grupę. Większość uczestników była dla mnie zupełnie nowa.",
+				"p4Link": "Jerzym Oparą",
+				"p5": "Każde takie spotkanie to okazja, by poznać wielu ciekawych ludzi. W rozmowach w kuluarach wymieniamy się wrażeniami i spojrzeniami na własną drogę rozwoju. Za każdym razem przekonuję się, jak wartościowe znajomości można tam nawiązać i jak wiele nowych podejść do pracy z energią można wtedy poznać."
 			}
 		},
 		"reiki": {
 			"title": "Reiki",
-			"lead": "Moja droga z reiki: inicjacje i praca z energią.",
+			"lead": "Moja droga z Reiki Usui i praca z energią.",
 			"body": {
-				"p1": "Moja historia z reiki zaczyna się nieco wcześniej, od spotkania z {link}, dziś moją przyjaciółką. Najpierw pomagała mi w trudnościach osobistych, a później także rodzinnych. Następnie przez rok uczestniczyłem w prowadzonej przez nią Szkole Rozwoju Duchowego.",
+				"p1": "Moja historia z reiki zaczyna się jeszcze wcześniej, od spotkania z {link}, dziś moją przyjaciółką. Najpierw wspierała mnie w trudnościach osobistych, a z czasem także rodzinnych. Później przez rok uczestniczyłem w prowadzonej przez nią Szkole Rozwoju Duchowego.",
 				"p1Link": "Agnieszką Panderską",
-				"p2": "Po tym czasie poczułem, że jestem gotowy pójść dalej, i pojawiła się we mnie potrzeba pogłębienia rozwoju. To Agnieszka przeprowadziła moje inicjacje w Reiki Usui. Pod jej opieką pogłębiałem pracę z energią i jej zrozumienie, a każda kolejna inicjacja otwierała nowy etap wewnętrznego oczyszczenia.",
-				"p3": "Pierwszy stopień przyniósł silne oczyszczenie. Szczególnie intensywna była pierwsza noc po inicjacji, ale wymagający okazał się też cały 21-dniowy okres oczyszczania, który po niej następuje. Pięć miesięcy później otrzymałem drugi stopień. Ten etap jeszcze bardziej pogłębił proces otwarcia i oczyszczenia, choć tym razem przebiegał już znacznie łagodniej."
+				"p2": "Po tym czasie poczułem, że jestem gotowy pójść dalej, i pojawiła się we mnie potrzeba dalszego rozwoju. To Agnieszka przeprowadziła moje inicjacje w Reiki Usui. Pod jej opieką pogłębiałem pracę z energią oraz jej zrozumienie, a każda kolejna inicjacja otwierała nowy etap wewnętrznego oczyszczenia i rozwoju.",
+				"p3": "Pierwszy stopień przyniósł silne oczyszczenie. Szczególnie intensywna była pierwsza noc po inicjacji, ale wymagający okazał się też cały 21-dniowy okres, który po niej następuje. Pięć miesięcy później otrzymałem drugi stopień. Ten etap jeszcze bardziej pogłębił proces otwarcia i oczyszczenia, choć tym razem przebiegał już znacznie łagodniej."
 			}
 		},
 		"youtube": {
 			"title": "YouTube",
-			"lead": "Kanał „Dom z Bala” o budowie i wykańczaniu domu z bala klejonego.",
+			"lead": "Kanał „Dom z Bala” o budowie i wykańczaniu domu z bala klejonego oraz zagospodarowaniu terenu wokół niego.",
 			"body": {
-				"p1": "Na założenie kanału zainspirowała mnie budowa naszego domu z bala klejonego, a dokładniej przygotowania do niej. Dom stawiała ekipa, ale ja uczestniczyłem w projektowaniu, a wykończenie wykonałem już sam. Prace przygotowawcze okazały się na tyle złożone, a rzetelnych informacji i wskazówek w internecie było na tyle mało, że z czasem dojrzałem do decyzji, by podzielić się zdobytą wiedzą. Pomyślałem, że może się ona przydać innym, którzy budując dom z drewna, mierzą się z podobnymi problemami.",
-				"p2": "Pierwsze filmy były właściwie relacjami dla żony. Ona zajmowała się dziećmi, a ja wracałem z budowy z najświeższymi wieściami o postępach prac.",
-				"p3": "Z czasem kanał stał się dla mnie odskocznią od codziennej rutyny i obowiązków. Pokazuję na nim postępy prac, wykończenia, zajęcia wokół domu i w ogrodzie, majsterkowanie oraz rozwiązania i odkrycia, na które trafiam po drodze. To także przygoda i okazja, by od środka poznać, jak działają dziś media społecznościowe.",
-				"p4": "Większość filmów nagrywam przy okazji, tak by nie odrywać się zbytnio od samej pracy. Czasem wymaga to sporej gimnastyki: trzeba nagrać ujęcie mimo głośnych zabaw dzieci albo ich niezapowiedzianego wejścia w kadr akurat wtedy, gdy tata potrzebuje chwili spokoju, żeby coś stworzyć."
+				"p1": "Impulsem do założenia kanału były przygotowania do budowy naszego domu z bala klejonego. Samą konstrukcję postawiła ekipa, jednak uczestniczyłem w projektowaniu, a całe wykończenie wykonałem już własnoręcznie. Zbieranie wiedzy na starcie okazało się na tyle trudne, a sprawdzonych materiałów w sieci było tak mało, że postanowiłem nagrywać własne doświadczenia. Uznałem, że mogą one realnie pomóc osobom, które budując dom z drewna, trafiają na podobne problemy.",
+				"p2": "Pierwsze filmy były właściwie relacjami dla żony. Ona zajmowała się dziećmi, a ja wracałem z działki z najświeższymi wieściami o postępach prac.",
+				"p3": "Z czasem kanał stał się dla mnie świetną odskocznią od codziennych obowiązków. Pokazuję na nim kolejne etapy budowy, prace wokół domu i w ogrodzie, majsterkowanie oraz praktyczne rozwiązania, na które trafiam po drodze. To także ciekawa przygoda i okazja, by od środka poznać, jak działają dziś media społecznościowe.",
+				"p4": "Większość filmów nagrywam przy okazji, tak by nie odrywać się zbytnio od samej pracy. Czasem wymaga to sporej gimnastyki: trzeba złapać ujęcie mimo głośnych zabaw dzieci albo ich niespodziewanego wejścia w kadr, akurat wtedy, gdy tata potrzebuje chwili spokoju, żeby coś dopracować lub nagrać."
 			}
 		},
 		"contact": {
 			"title": "Kontakt",
-			"lead": "Masz pytanie albo propozycję? Odezwij się w najwygodniejszy dla siebie sposób."
+			"lead": "Masz pytanie, pomysł albo po prostu chcesz pogadać? Odezwij się w najwygodniejszy dla siebie sposób."
 		}
 	},
 	"youtube": {
@@ -189,7 +190,8 @@
 	},
 	"certificate": {
 		"prana": {
-			"basic": "Praktyczny Kurs Podstawowy Uzdrawiania Pranicznego"
+			"basic": "Praktyczny Kurs Podstawowy Uzdrawiania Pranicznego",
+			"psychotherapy": "Praktyczny Kurs Psychoterapii Pranicznej"
 		},
 		"reiki": {
 			"level1": "Reiki Usui Shiki Ryoho – I stopień",

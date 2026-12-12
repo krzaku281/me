@@ -41,6 +41,13 @@ const PHOTOS = {
 		// Just outside the gold border; drops the white margin and the scanner line below it
 		crop: { left: 30, top: 37, width: 2264, height: 1574 }
 	},
+	// Level III (Pranic Psychotherapy), scanned the same way as the basic course; the crop
+	// also drops the scanner line at the right edge
+	'prana-psychotherapy': {
+		src: 'images/opara3.jpg',
+		rotate: 90,
+		crop: { left: 30, top: 35, width: 2266, height: 1578 }
+	},
 	// Reiki certificates: cropped just outside the black ornamental border, which drops the
 	// paper margin with the scanner's white edges. Level II is printed on silver paper.
 	'reiki-1': { src: 'images/reiki1.jpg', crop: { left: 72, top: 95, width: 1503, height: 2134 } },
@@ -77,7 +84,7 @@ const PHOTOS = {
 			{ left: 1225, top: 855, width: 230, height: 52 },
 			{ left: 255, top: 1874, width: 205, height: 40 }
 		],
-		crop: { left: 40, top: 40, width: 1620, height: 2258 }
+		crop: { left: 40, top: 40, width: 1593, height: 2258 }
 	},
 	// Engineer's diploma booklet, scanned sideways; the scan cuts its right edge
 	'engineer-diploma': {

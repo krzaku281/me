@@ -249,17 +249,16 @@ export function allPaths(): `/${string}`[] {
 
 export const PAGE_IDS: readonly PageId[] = PAGES.map((p) => p.id);
 
-export function isPageId(value: string): value is PageId {
-	return byId.has(value as PageId);
-}
-
-/** Open Graph image of a page (without base), e.g. '/og/pl/mensa.png'. */
-export function ogImagePath(id: PageId, locale: Locale): `/${string}` {
-	return `/og/${locale}/${id}.png`;
+/**
+ * Open Graph image of a language (without base), e.g. '/og/pl.png'. All pages of a language
+ * share it: the preview takes the title and description from each page's meta tags.
+ */
+export function ogImagePath(locale: Locale): `/${string}` {
+	return `/og/${locale}.png`;
 }
 
 export function ogImagePaths(): `/${string}`[] {
-	return LOCALES.flatMap((l) => PAGES.map((p) => ogImagePath(p.id, l)));
+	return LOCALES.map(ogImagePath);
 }
 
 /**

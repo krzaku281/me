@@ -1,7 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"site": {
-		"description": "Programador, corredor e eterno explorador. Bem-vindo ao meu site."
+		"description": "Entre a reflexão, a corrida e o trabalho das minhas próprias mãos. Bem-vindo ao meu site."
 	},
 	"ui": {
 		"skip": "Pular para o conteúdo",
@@ -30,16 +30,16 @@
 	"page": {
 		"home": {
 			"title": "Início",
-			"lead": "Programador, corredor e eterno explorador. Bem-vindo ao meu site.",
-			"intro": "Dê uma olhada e veja como este site é rápido. Cada página abre quase instantaneamente, e você vê o tempo de carregamento na parte de baixo da tela."
+			"lead": "Entre a reflexão, a corrida e o trabalho das minhas próprias mãos. Bem-vindo ao meu site.",
+			"intro": "O site inteiro foi pensado para ser o mais leve e rápido possível. A troca entre páginas leva frações de segundo, e você confere o tempo exato de carregamento na parte de baixo da tela."
 		},
 		"about": {
 			"title": "Sobre mim",
-			"lead": "Programador, corredor, marido e pai, curioso sobre toda a profundidade do mundo.",
+			"lead": "Corredor, pensador, marido e pai, curioso pela verdade e pelo sentido deste mundo.",
 			"body": {
-				"p1": "Sou programador de profissão, mas meus interesses vão muito além da tela do computador. Estou mais próximo do ideal do homem renascentista: muitos aspectos da realidade me interessam, e consigo me virar em várias áreas, da tecnologia ao esporte e ao desenvolvimento espiritual.",
-				"p2": "Minha história teve uma grande influência sobre quem eu sou. Como muitos millennials, trouxe da casa da minha família dificuldades que precisei enfrentar já adulto. Foram elas que me empurraram a trabalhar em mim mesmo. Sem essas experiências, provavelmente eu não teria chegado tão longe no meu desenvolvimento e não entenderia tão bem a mim mesmo e o mundo ao meu redor.",
-				"p3": "Sou marido e pai de dois meninos. A família é para mim uma escola diária: aprendo muito com minha esposa e meus filhos, e juntos criamos um lar onde nos sentimos bem uns com os outros. Tentamos dar asas uns aos outros, para que cada um de nós possa voar o mais alto que conseguir.",
+				"p1": "Minha vida profissional girou quase sempre em torno da programação, mas meus interesses vão muito além do mundo do código. Transito por áreas bem diferentes e consigo me encontrar em cada uma delas: das novas tecnologias e do trabalho com as próprias mãos, passando pelo esporte de resistência, até a filosofia e o desenvolvimento espiritual.",
+				"p2": "Minha história pesou muito em quem eu sou hoje. Como muitos millennials, saí da casa dos meus pais com uma bagagem de dificuldades que precisei enfrentar na vida adulta. Foram justamente essas dificuldades que me levaram a trabalhar em mim mesmo. Sem essas experiências, eu não teria feito um trabalho tão profundo nem me entenderia tão bem.",
+				"p3": "Sou marido e pai de dois meninos. A família é uma escola diária para mim: aprendo muito com minha esposa e meus filhos, e juntos construímos um lar onde simplesmente nos sentimos bem uns com os outros. Tentamos dar asas uns aos outros, para que cada um possa desenvolver o que tem de melhor.",
 				"p4": "Neste site você encontra o meu caminho pela educação, pelo esporte, pelo desenvolvimento pessoal e pela construção de uma casa de toras. Boa leitura."
 			}
 		},
@@ -51,9 +51,9 @@
 				"title": "técnico em economia"
 			},
 			"body": {
-				"p1": "A escolha do ensino médio não foi totalmente decisão minha. Na época eu ainda não sabia que direção queria seguir, então ouvi meus pais e escolhi uma escola técnica. Esse tipo de escola me dava duas coisas ao mesmo tempo: a matura, a prova final que abre o caminho para a universidade, e uma profissão de verdade. Em vez de apenas conhecimento geral, eu podia sair com habilidades práticas que facilitam encontrar um emprego. Olhando para trás, acho que foi uma decisão sensata.",
-				"p2": "Naquela época, a Escola Técnica de Economia do Complexo Escolar nº 1 de Kępno era considerada o curso mais prestigiado da região. Ela oferecia um alto nível de ensino e professores exigentes e dedicados. Isso aparecia nos resultados dos alunos: muitos deles participavam de concursos e olimpíadas nacionais. Eu também participei e fui finalista do Torneio de Conhecimentos e Habilidades Comerciais e Gerenciais.",
-				"p3": "Quatro anos de estudo terminaram com o exame profissional, que me deu o título de técnico em economia. Como finalista do torneio, não precisei fazer a parte escrita do exame. Também passei na matura com uma nota boa o bastante para que as melhores universidades estivessem abertas para mim. Além do diploma, a escola me ensinou a trabalhar de forma sistemática e me mostrou que uma preparação cuidadosa leva a resultados. Esse hábito me acompanhou em cada etapa seguinte dos meus estudos."
+				"p1": "A escolha do ensino médio não foi totalmente decisão minha. Na época eu ainda não sabia que direção queria seguir, então ouvi meus pais e apostei numa escola técnica. Esse tipo de escola oferecia duas coisas ao mesmo tempo: a matura, a prova final que abre o caminho para a universidade, e uma profissão de verdade. Em vez de apenas teoria, eu podia sair com habilidades práticas que facilitam encontrar um emprego. Olhando para trás, vejo que foi um passo muito sensato.",
+				"p2": "Naquela época, a Escola Técnica de Economia do Complexo Escolar nº 1 de Kępno era considerada o curso mais prestigiado da região. Ela oferecia um alto nível de ensino e professores exigentes e dedicados. Isso aparecia nos resultados dos alunos: muitos deles participavam de concursos e olimpíadas nacionais. Eu também me arrisquei nessas competições e fui finalista do Torneio de Conhecimentos e Habilidades Comerciais e Gerenciais.",
+				"p3": "Quatro anos de estudo terminaram com o exame profissional, que me deu o título de técnico em economia. Como finalista do torneio, não precisei fazer a parte escrita. Também passei na matura com uma nota boa o bastante para mirar universidades de peso. Além do diploma, a escola me ensinou a trabalhar de forma sistemática e me mostrou que uma preparação cuidadosa leva a resultados. Esse hábito me acompanhou em cada etapa seguinte dos meus estudos."
 			}
 		},
 		"engineer": {
@@ -63,10 +63,10 @@
 				"field": "ciência da computação"
 			},
 			"body": {
-				"p1": "O caminho até a ciência da computação não foi fácil. Antes de encontrá-la, tentei dois outros cursos, mas nenhum deles era para mim. Quem foi decisivo foi meu amigo Dawid. Nossos caminhos já tinham se cruzado muitas vezes, do ensino fundamental até a escola técnica. Ele me convenceu de que a computação era feita para o meu jeito de pensar. Ele me avisou que, por quatro anos, eu teria que me esforçar muito para sair vencedor dessa jornada. Mas prometeu que no fim eu estaria fazendo o que gosto e que meu trabalho me daria alegria.",
-				"p2": "A previsão dele se confirmou. Por quatro anos fiquei totalmente concentrado nos estudos. Eu queria terminar no prazo e adquirir o máximo possível de conhecimentos e habilidades, para entrar no mercado de trabalho como um jovem artesão especializado, pronto para criar coisas de alta qualidade. Meu ofício, porém, acabou sendo um ofício moderno: a programação.",
-				"p3": "A Universidade de Tecnologia de Breslávia me deu muito espaço para me tornar engenheiro no sentido pleno da palavra. Lembro bem do professor de lógica do primeiro ano, que repetia para nós que o engenheiro é um criador. A palavra vem do latim ingenium, que significa engenhosidade e talento criativo, e o professor esperava que fôssemos criativos. Durante a faculdade conheci muitas mentes brilhantes, mas a exigência era alta: das cerca de cem pessoas que começaram comigo, só umas doze chegaram ao exame final no prazo. Meu trabalho de conclusão foi um projeto de programação, ou seja, um software que funciona em vez de um trabalho teórico.",
-				"p4": "Os estudos me prepararam muito bem para o trabalho de programador. As bases adquiridas na universidade me permitiram entrar com segurança no mercado e construir nele uma posição forte. Graças a isso, participei de projetos internacionais com aplicações muito complexas e assumi neles papéis técnicos importantes."
+				"p1": "O caminho até a ciência da computação não foi simples. Antes de chegar lá, tentei dois outros cursos, mas nenhum deles combinava comigo. O decisivo foi meu amigo Dawid, com quem eu já tinha percorrido muitos caminhos desde o ensino fundamental e a escola técnica. Foi ele quem me convenceu de que a computação era feita para o meu jeito de pensar. Ele avisou que, por quatro anos, eu teria que me esforçar muito para sair dessa de cabeça erguida, mas prometeu que, no fim, eu faria o que gosto e que o trabalho me traria alegria.",
+				"p2": "A previsão dele se confirmou. Durante quatro anos fiquei muito focado nos estudos. Eu queria me formar no prazo e levar da faculdade o máximo de habilidades práticas, para entrar no mercado de trabalho como um artesão bem preparado. Com o tempo, ficou claro que o meu ofício principal seria justamente um artesanato moderno: a programação.",
+				"p3": "A Universidade de Tecnologia de Breslávia me deu muito espaço para me tornar engenheiro no sentido pleno da palavra. Lembro bem do professor de lógica do primeiro ano, que repetia que engenheiro é um criador. A palavra vem do latim ingenium, que significa engenho e talento, e o professor esperava de nós um pensamento fora da caixa. Durante a faculdade conheci muitas mentes brilhantes, mas a barra era alta: das cerca de cem pessoas que começaram o ano comigo, só pouco mais de uma dezena se formou no prazo. Meu trabalho de conclusão de curso foi um projeto de programação: um software funcionando em vez de pura teoria.",
+				"p4": "A faculdade me deu uma preparação muito sólida para trabalhar como programador. A base que construí na universidade me permitiu entrar no mercado com confiança e conquistar ali uma posição estável. Graças a isso, participei de projetos internacionais, trabalhando em aplicações muito complexas e assumindo papéis técnicos importantes."
 			}
 		},
 		"mensa": {
@@ -76,19 +76,19 @@
 				"role": "membro da associação"
 			},
 			"body": {
-				"p1": "Para mim, ser membro da Mensa está ligado a uma história que me ensinou mais do que o resultado do teste em si. Ela me mostrou o quanto o que comemos influencia a qualidade do nosso raciocínio.",
-				"p2": "Só entrei na Mensa na terceira tentativa, e talvez tivesse que ser assim mesmo. Fiz o teste pela primeira vez durante a faculdade, por volta de 2011. Faltou pouco para atingir a nota de corte, mas isso bastou para eu desistir da ideia de tentar de novo por muitos anos. Só voltei a ela em 2021, quando estava numa dieta bem específica. Dessa vez, porém, o teste foi pior do que na primeira tentativa.",
-				"p3": "Essa experiência me fez pensar. Comecei a pesquisar o que realmente deveríamos comer e, nos anos seguintes, mudei completamente a forma de me alimentar, indo quase para o extremo oposto. Em 2025 fiz o teste pela terceira vez e, dessa vez, me qualifiquei com folga. Não vejo isso como prova científica, mas, pela minha própria experiência, me convenci de que a alimentação pode realmente influenciar o funcionamento da nossa mente.",
-				"p4": "Sei que uma distinção assim pode facilmente ser vista como motivo para se gabar. Nos tempos de escola provavelmente teria sido, porque meu ego era muito maior. Com o tempo, olhar com atenção para a minha própria vida e tirar lições de cada nova experiência me ajudou a diminuí-lo bastante. Para mim, ser membro da Mensa é antes de tudo uma lembrança desse caminho e um lembrete de quanta coisa depende de como cuidamos de nós mesmos todos os dias."
+				"p1": "Para mim, ser membro da Mensa está ligado a uma história que me ensinou mais do que o resultado do teste em si. Ela me mostrou claramente o quanto o que comemos influencia a qualidade do nosso raciocínio.",
+				"p2": "Só entrei na Mensa na terceira tentativa, e talvez tivesse que ser assim mesmo. Fiz o teste pela primeira vez durante a faculdade, por volta de 2011. Faltou pouco para atingir a nota de corte, mas isso bastou para eu desistir da ideia de tentar de novo por muitos anos. Só voltei a ela em 2021, quando estava numa dieta bem específica. Dessa vez, porém, o teste foi pior do que uma década antes.",
+				"p3": "Essa experiência me fez pensar. Comecei a pesquisar o que realmente deveríamos comer e, com o tempo, mudei completamente a forma de me alimentar, indo quase para o extremo oposto. Em 2025 fiz o teste pela terceira vez e, dessa vez, me qualifiquei com folga. Não vejo isso como prova científica, mas, pela minha própria experiência, me convenci de que a alimentação pode realmente influenciar o funcionamento da nossa mente.",
+				"p4": "Para mim, o mais importante nessa história é o próprio caminho e o que ele me ensinou sobre o meu corpo. Os hábitos do dia a dia importam mais do que costumamos imaginar. A filiação em si é só uma nota de rodapé de um processo maior de cuidar de mim."
 			}
 		},
 		"club": {
 			"title": "Clube",
 			"lead": "KS Gepard Kępno: uma equipe de corrida de Kępno, fundada em 2015.",
 			"body": {
-				"p1": "A história do nosso clube remonta à época em que a corrida vivia um verdadeiro boom na Polônia. Nosso grupo de amigos também se deixou levar por essa onda e, em 21 de junho de 2015, decidimos fundar um clube local só nosso. Queríamos criar uma comunidade em que aproveitássemos correr juntos e ampliássemos os limites das nossas possibilidades. Foi assim que nasceu o KS Gepard Kępno. O nome foi inventado por nós quatro: Rafał, Dominik, Damian e eu.",
-				"p2": "Cada um dos fundadores trouxe algo próprio para fazer o clube decolar e para que ele durasse. Com os anos, a equipe mudou naturalmente, e muitos corredores igualmente entusiasmados se juntaram a nós. Com sua personalidade e dedicação, eles ajudaram o clube a crescer. Competimos juntos, nos motivamos uns aos outros e quebramos nossos recordes pessoais várias vezes. Também ganhamos muitas vezes classificações por equipes.",
-				"p3": "Graças a todos os nossos membros, criamos um ótimo lugar para correr e desenvolver uma paixão. Aqui todos podem se sentir em casa, seja qual for o nível, se sentem compreendidos pelo resto do grupo e sempre podem contar com apoio. Quando surge um problema ou uma dúvida, compartilhamos com prazer a nossa experiência e nos ajudamos a alcançar objetivos pessoais na corrida. O clube está ativo sem interrupção desde 2015 e tem mais de uma dúzia de corredores."
+				"p1": "A história do clube remonta à época em que a corrida vivia um verdadeiro boom na Polônia. Nosso grupo de amigos também se deixou levar por essa onda e, em 21 de junho de 2015, decidimos fundar um clube local só nosso. A gente queria simplesmente curtir a corrida juntos e superar os próprios limites. Assim nasceu o KS Gepard Kępno, e nós quatro formamos o núcleo da equipe como seus primeiros membros: Rafał, Dominik, Damian e eu.",
+				"p2": "Cada um dos fundadores trouxe algo próprio para a construção do clube e fez com que ele resistisse ao teste do tempo. Ao longo dos anos, a equipe foi mudando naturalmente, e muitos corredores com uma paixão parecida se juntaram a nós, ditando o ritmo com sua energia e dedicação. Competimos juntos, nos motivamos e batemos recordes pessoais com regularidade. Também já vencemos várias vezes classificações por equipe.",
+				"p3": "Graças a todos os membros, conseguimos construir um ótimo lugar para correr e desenvolver uma paixão. Aqui qualquer pessoa encontra seu espaço, seja qual for o nível, se sente compreendida e sempre pode contar com o apoio do grupo. Quando surge um problema ou uma dúvida, compartilhamos nossa experiência e nos ajudamos a alcançar objetivos pessoais. O clube está ativo sem interrupção desde 2015 e tem mais de uma dúzia de corredores."
 			}
 		},
 		"running": {
@@ -99,43 +99,44 @@
 				"p2": "Minha primeira prova foi o Cross Ostrzeszowski, uma meia maratona bem conhecida na região. Corri depois de apenas duas semanas de treino. Sim, não é um erro. Antes da largada eu tinha medo literalmente de tudo: se estava vestido como um profissional, se aguentaria o ritmo e se conseguiria terminar. Então comprei rápido tênis de corrida, um relógio com monitor de frequência cardíaca e roupas de corrida, e graças a isso me senti seguro na largada. Na chegada, o relógio marcava 1:43:25, um ótimo resultado para uma preparação tão curta. Meu entusiasmo não passou. Depois de cinco meses de treino, corri a primeira maratona da minha vida e terminei em 3:08:48. Esse tempo da estreia continua sendo meu recorde pessoal, então ainda tenho um objetivo a perseguir.",
 				"p3": "Depois de uma primeira temporada de progresso rápido, me faltou um plano de treino bem pensado e fiquei estagnado por um bom tempo. Por isso decidi trabalhar com um treinador. Essa parceria trouxe novos recordes pessoais nos 5 e 10 quilômetros em 2020.",
 				"p4": "Também houve períodos mais longos em que assuntos pessoais tiveram que vir antes da minha paixão pela corrida, e os treinos ficaram em segundo plano.",
-				"p5": "Para entender melhor os princípios do treinamento, fiz um curso na Academia Polonesa de Cultura e Esporte e me tornei instrutor de recreação física, com especialização em corrida. O curso me deu uma visão completamente nova desse esporte. Desde então planejo eu mesmo a minha preparação e também treinei meu filho, que igualmente descobriu a paixão pela corrida."
+				"p5": "Para entender melhor os princípios do treinamento, fiz um curso na Academia Polonesa de Cultura e Esporte e me tornei instrutor de recreação física, com especialização em corrida. O conhecimento que adquiri ali me deu uma visão completamente nova desse esporte. Desde então planejo eu mesmo a minha preparação e, além disso, treino meu filho, que também descobriu a paixão pela corrida."
 			}
 		},
 		"prana": {
 			"title": "Prana",
 			"lead": "Pranic Healing no Centro de Pranic Healing em Częstochowa.",
 			"body": {
-				"p1": "Pouco antes de completar 33 anos, despertou com força em mim a necessidade de desenvolvimento pessoal. Na verdade, ela me acompanhava a vida toda: sempre me perguntei sobre o sentido da existência, de onde viemos e para onde vamos. Eu buscava respostas pensando sobre religião, morte e a história distante da humanidade.",
-				"p2": "Essa necessidade me levou aos cursos de Pranic Healing em Częstochowa. Em um ano concluí cinco cursos de diferentes níveis. Foi um período de profunda mudança interior e de limpeza, que mudou claramente a minha forma de ver a realidade. Os participantes dormiam no local, então à noite, depois das aulas principais, nos encontrávamos para práticas extras, conversas e troca de experiências. Essas noites aprofundavam ainda mais a nossa compreensão do trabalho com a energia e abriam a nossa mente.",
+				"p1": "Pouco antes de completar 33 anos, despertou com força em mim a necessidade de desenvolvimento pessoal. Aliás, as perguntas sobre o sentido me acompanharam a vida toda até ali: sempre busquei entender o sentido da existência, de onde viemos e para onde vamos. Eu buscava respostas pensando sobre religião, morte e a história distante da humanidade.",
+				"p2": "Essa necessidade me levou aos cursos de Pranic Healing em Częstochowa. Em um ano concluí cinco cursos de diferentes níveis. Foi um período de profunda mudança interior e de limpeza, que mudou claramente a minha forma de ver a realidade. Os participantes dormiam no local, então à noite, depois das aulas principais, nos encontrávamos para práticas extras, conversas e troca de experiências. Esses encontros aprofundavam ainda mais a nossa compreensão do trabalho com a energia e permitiam ver muitas coisas de uma perspectiva mais ampla.",
 				"p3": "Esse período intenso coincidiu com muitas mudanças na minha vida pessoal, que me mantiveram afastado do novo grupo por algum tempo.",
-				"p4": "Só depois de cinco anos estive pronto para voltar e reencontrar o professor, Jerzy Opara. Descobri que restavam poucas pessoas do grupo antigo, principalmente o núcleo que organiza e constrói a comunidade em Częstochowa. A maioria dos participantes era nova para mim.",
-				"p5": "Cada encontro desse tipo é uma chance de conhecer muitas pessoas interessantes. Nas conversas durante os intervalos, trocamos impressões e pontos de vista diferentes sobre o nosso próprio caminho de desenvolvimento. Toda vez vejo como podem ser valiosas as amizades feitas ali e quanta coisa se pode ouvir sobre formas totalmente novas de trabalhar com a energia."
+				"p4": "Só depois de cinco anos estive pronto para voltar e reencontrar o professor, {link}. Da turma antiga sobravam poucas pessoas, principalmente o núcleo que forma e organiza o grupo de lá. A maioria dos participantes era totalmente nova para mim.",
+				"p4Link": "Jerzy Opara",
+				"p5": "Cada encontro desse tipo é uma chance de conhecer muitas pessoas interessantes. Nas conversas durante os intervalos, trocamos impressões e pontos de vista diferentes sobre o nosso próprio caminho de desenvolvimento. Toda vez vejo como podem ser valiosas as amizades feitas ali e quantas abordagens novas do trabalho com a energia se pode conhecer."
 			}
 		},
 		"reiki": {
 			"title": "Reiki",
-			"lead": "Meu caminho com o reiki: iniciações e trabalho com a energia.",
+			"lead": "Meu caminho com o Reiki Usui e o trabalho com a energia.",
 			"body": {
-				"p1": "Minha história com o reiki começa um pouco antes, com o encontro com {link}, hoje minha amiga. No começo ela me ajudou com dificuldades pessoais e, mais tarde, também familiares. Depois, durante um ano, frequentei a Escola de Desenvolvimento Espiritual que ela dirige.",
+				"p1": "Minha história com o reiki começa ainda antes, com o encontro com {link}, hoje minha amiga. No começo ela me apoiou em dificuldades pessoais e, com o tempo, também familiares. Mais tarde, durante um ano, frequentei a Escola de Desenvolvimento Espiritual que ela dirige.",
 				"p1Link": "Agnieszka Panderska",
-				"p2": "Depois desse tempo, senti que estava pronto para ir adiante e senti a necessidade de aprofundar meu desenvolvimento. Foi a Agnieszka quem fez as minhas iniciações no Reiki Usui. Sob a orientação dela, aprofundei o trabalho com a energia e a minha compreensão dele, e cada nova iniciação abria uma nova etapa de limpeza interior.",
-				"p3": "O primeiro grau trouxe uma forte limpeza. A primeira noite depois da iniciação foi especialmente intensa, mas todo o período de limpeza de 21 dias que vem em seguida também foi exigente. Cinco meses depois recebi o segundo grau. Essa etapa aprofundou ainda mais o processo de abertura e limpeza, embora dessa vez tenha sido bem mais suave."
+				"p2": "Depois desse tempo, senti que estava pronto para ir adiante e senti a necessidade de continuar me desenvolvendo. Foi a Agnieszka quem fez as minhas iniciações no Reiki Usui. Sob a orientação dela, aprofundei o trabalho com a energia e a minha compreensão dele, e cada nova iniciação abria uma nova etapa de limpeza interior e crescimento.",
+				"p3": "O primeiro grau trouxe uma forte limpeza. A primeira noite depois da iniciação foi especialmente intensa, mas todo o período de 21 dias que vem em seguida também foi exigente. Cinco meses depois recebi o segundo grau. Essa etapa aprofundou ainda mais o processo de abertura e limpeza, embora dessa vez tenha sido bem mais suave."
 			}
 		},
 		"youtube": {
 			"title": "YouTube",
-			"lead": "“Dom z Bala”, um canal sobre a construção e o acabamento de uma casa de toras de madeira laminada colada.",
+			"lead": "“Dom z Bala”, um canal sobre a construção e o acabamento de uma casa de toras de madeira laminada colada e o paisagismo do terreno ao redor.",
 			"body": {
-				"p1": "O que me inspirou a criar o canal foi a construção da nossa casa de toras de madeira laminada colada, ou melhor, os preparativos dela. Uma equipe de obra levantou a casa, mas eu participei do projeto e fiz os acabamentos eu mesmo. Os preparativos foram tão complexos, e havia tão poucas informações e dicas confiáveis na internet, que com o tempo decidi compartilhar o que tinha aprendido. Pensei que isso poderia ajudar outras pessoas que enfrentam problemas parecidos ao construir uma casa de madeira.",
-				"p2": "Os primeiros vídeos eram, na verdade, relatórios para a minha esposa. Ela cuidava das crianças, e eu voltava da obra com as últimas notícias sobre o andamento.",
-				"p3": "Com o tempo, o canal virou para mim uma pausa na rotina e nas obrigações do dia a dia. Nele mostro o andamento dos trabalhos, os acabamentos, as tarefas em volta da casa e no jardim, o faça você mesmo, e as soluções e descobertas que encontro pelo caminho. Também é uma aventura e uma chance de aprender por dentro como as redes sociais funcionam hoje.",
-				"p4": "Gravo a maioria dos vídeos enquanto trabalho, para que filmar não me afaste demais do trabalho em si. Às vezes isso exige muito jogo de cintura: preciso conseguir uma cena apesar das brincadeiras barulhentas das crianças ou de elas entrarem de repente no quadro, justamente quando o papai precisa de um momento de sossego para construir alguma coisa."
+				"p1": "O impulso para criar o canal foram os preparativos para construir a nossa casa de toras de madeira laminada colada. A estrutura em si foi levantada por uma equipe, mas participei do projeto e fiz todo o acabamento com as minhas próprias mãos. Reunir informações no começo foi tão difícil, e havia tão pouco material confiável na internet, que decidi gravar as minhas próprias experiências. Achei que elas poderiam ajudar de verdade quem, ao construir uma casa de madeira, se depara com problemas parecidos.",
+				"p2": "Os primeiros vídeos eram, na verdade, relatórios para a minha esposa. Ela cuidava das crianças, e eu voltava do terreno com as últimas notícias sobre o andamento.",
+				"p3": "Com o tempo, o canal virou para mim uma ótima válvula de escape das obrigações do dia a dia. Nele mostro as próximas etapas da obra, os trabalhos em volta da casa e no jardim, projetos faça-você-mesmo e as soluções práticas que encontro pelo caminho. Também é uma aventura interessante e uma chance de conhecer por dentro como funcionam hoje as redes sociais.",
+				"p4": "Gravo a maioria dos vídeos enquanto trabalho, para não me afastar demais do trabalho em si. Às vezes isso exige muito jogo de cintura: é preciso pegar a cena apesar das brincadeiras barulhentas das crianças ou de elas entrarem de repente no quadro, bem na hora em que o pai precisa de um momento de calma para caprichar em algo ou gravar."
 			}
 		},
 		"contact": {
 			"title": "Contato",
-			"lead": "Tem uma pergunta ou uma proposta? Fale comigo da forma que for melhor para você."
+			"lead": "Tem uma pergunta, uma ideia ou só quer bater um papo? Fale comigo da forma que for melhor para você."
 		}
 	},
 	"youtube": {
@@ -189,7 +190,8 @@
 	},
 	"certificate": {
 		"prana": {
-			"basic": "Curso Prático Básico de Pranic Healing"
+			"basic": "Curso Prático Básico de Pranic Healing",
+			"psychotherapy": "Curso Prático de Psicoterapia Prânica"
 		},
 		"reiki": {
 			"level1": "Reiki Usui Shiki Ryoho – Primeiro Grau",
