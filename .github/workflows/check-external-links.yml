@@ -2,8 +2,8 @@ name: Check external links
 
 on:
   schedule:
-    # GitHub cron is UTC; both hours cover CET/CEST. The script runs only at 12 in Warsaw.
-    - cron: '0 2,3 * * 6'
+    # GitHub cron is UTC; both hours cover 04:15 in Warsaw across CET/CEST.
+    - cron: '15 2,3 * * 6'
   workflow_dispatch:
 
 permissions:
