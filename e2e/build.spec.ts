@@ -125,7 +125,7 @@ for (const locale of LOCALES) {
 			// Open Graph: tags and an existing 1200×630 PNG
 			expect(meta(html, 'og:title'), path).toBe(title);
 			expect(meta(html, 'og:locale'), path).toBe(OG_LOCALES[locale]);
-			const ogImage = `${ORIGIN}${BASE}${ogImagePath(id, locale)}`;
+			const ogImage = `${ORIGIN}${BASE}${ogImagePath(locale)}`;
 			expect(meta(html, 'og:image'), path).toBe(ogImage);
 			const png = await (await request.get(ogImage.replace(ORIGIN, ''))).body();
 			expect(png.subarray(1, 4).toString(), ogImage).toBe('PNG');

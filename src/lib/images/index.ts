@@ -15,6 +15,8 @@ import podium from './podium.jpg?w=1280;960;640;400&enhanced';
 import portrait from './portrait.jpg?w=480;288&enhanced';
 import pranaBasic from './prana-basic.jpg?w=1280;960;640;400&enhanced';
 import pranaBasicThumb from './prana-basic.jpg?w=800;640;400&enhanced';
+import pranaPsychotherapy from './prana-psychotherapy.jpg?w=1280;960;640;400&enhanced';
+import pranaPsychotherapyThumb from './prana-psychotherapy.jpg?w=800;640;400&enhanced';
 import reiki1 from './reiki-1.jpg?w=1280;960;640;400&enhanced';
 import reiki1Thumb from './reiki-1.jpg?w=800;640;400&enhanced';
 import reiki2 from './reiki-2.jpg?w=1280;960;640;400&enhanced';
@@ -42,6 +44,7 @@ export const images = {
 export const scans = {
 	engineerDiploma: { thumb: engineerDiplomaThumb, full: engineerDiploma },
 	pranaBasic: { thumb: pranaBasicThumb, full: pranaBasic },
+	pranaPsychotherapy: { thumb: pranaPsychotherapyThumb, full: pranaPsychotherapy },
 	reiki1: { thumb: reiki1Thumb, full: reiki1 },
 	reiki2: { thumb: reiki2Thumb, full: reiki2 },
 	runningInstructor: { thumb: runningInstructorThumb, full: runningInstructor },

@@ -24,9 +24,7 @@
 		!current || current === 'home' ? m['site.description']() : pageLead(current)
 	);
 	const ogImage = $derived(
-		current
-			? absolute((resolve as (p: string) => string)(ogImagePath(current, locale).slice(1)))
-			: ''
+		absolute((resolve as (p: string) => string)(ogImagePath(locale).slice(1)))
 	);
 
 	// Prerender same-site pages on hover (~200 ms) or touch, so clicks open instantly.
@@ -86,7 +84,7 @@
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={title} />
+		<meta property="og:image:alt" content={`${SITE.name}: ${m['page.about.lead']()}`} />
 		<meta name="twitter:card" content="summary_large_image" />
 	{/if}
 	<InlineScript type="speculationrules" code={speculationRules} />
