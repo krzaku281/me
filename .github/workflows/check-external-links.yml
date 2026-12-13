@@ -25,4 +25,4 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Check published pages and external links
-        run: node scripts/check-external-links.js
+        run: node scripts/external-links/check-external-links.js
