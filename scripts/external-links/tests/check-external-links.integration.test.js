@@ -124,6 +124,7 @@ describe('runExternalLinkCheck', () => {
 		});
 
 		const result = await runExternalLinkCheck({
+			env: {},
 			fetchImpl,
 			delayImpl: async () => {},
 			log: vi.fn()
@@ -147,6 +148,7 @@ describe('runExternalLinkCheck', () => {
 		});
 
 		const result = await runExternalLinkCheck({
+			env: {},
 			fetchImpl,
 			delayImpl: async () => {},
 			log: vi.fn()
@@ -168,9 +170,9 @@ describe('runExternalLinkCheck', () => {
 		});
 		const delayImpl = vi.fn(async () => {});
 
-		await expect(runExternalLinkCheck({ fetchImpl, delayImpl, log: vi.fn() })).rejects.toThrow(
-			`GET ${sitemapUrl}: ${message}`
-		);
+		await expect(
+			runExternalLinkCheck({ env: {}, fetchImpl, delayImpl, log: vi.fn() })
+		).rejects.toThrow(`GET ${sitemapUrl}: ${message}`);
 		expect(fetchImpl).toHaveBeenCalledTimes(3);
 		expect(delayImpl.mock.calls.map(([milliseconds]) => milliseconds)).toEqual([1000, 2000]);
 	});
@@ -209,9 +211,9 @@ describe('runExternalLinkCheck', () => {
 		const fetchImpl = vi.fn(async () => response(503));
 		const delayImpl = vi.fn(async () => {});
 
-		await expect(runExternalLinkCheck({ fetchImpl, delayImpl, log: vi.fn() })).rejects.toThrow(
-			`${sitemapUrl}: HTTP 503`
-		);
+		await expect(
+			runExternalLinkCheck({ env: {}, fetchImpl, delayImpl, log: vi.fn() })
+		).rejects.toThrow(`${sitemapUrl}: HTTP 503`);
 		expect(fetchImpl).toHaveBeenCalledTimes(3);
 		expect(delayImpl.mock.calls.map(([milliseconds]) => milliseconds)).toEqual([1000, 2000]);
 	});
@@ -228,6 +230,7 @@ describe('runExternalLinkCheck', () => {
 		const delayImpl = vi.fn(async () => {});
 
 		const result = await runExternalLinkCheck({
+			env: {},
 			fetchImpl,
 			delayImpl,
 			log: vi.fn()
@@ -241,7 +244,7 @@ describe('runExternalLinkCheck', () => {
 	it('rejects a sitemap without page URLs', async () => {
 		const fetchImpl = vi.fn(async () => response(200, '<urlset></urlset>'));
 
-		await expect(runExternalLinkCheck({ fetchImpl, log: vi.fn() })).rejects.toThrow(
+		await expect(runExternalLinkCheck({ env: {}, fetchImpl, log: vi.fn() })).rejects.toThrow(
 			'No page URLs found in https://krzaku281.github.io/me/sitemap.xml'
 		);
 	});
