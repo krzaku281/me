@@ -36,7 +36,7 @@ yarn dev --open
 | `yarn format`         | Formats all files with Prettier                    |
 | `yarn test:unit`      | Vitest script tests with V8 coverage               |
 | `yarn test:e2e`       | Test build into `build-test/`, then Playwright     |
-| `yarn test`           | `check` + `lint` + `test:unit` + `test:e2e`         |
+| `yarn test`           | `check` + `lint` + `test:unit` + `test:e2e`        |
 | `yarn clean:branches` | Deletes local branches whose remote branch is gone |
 
 ## Bundle visualization
