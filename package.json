@@ -22,6 +22,7 @@
 		"clean:branches": "node scripts/clean-stale-branches.js",
 		"build:test": "rm -rf coverage-reports/build && COVERAGE=1 NODE_V8_COVERAGE=coverage-reports/build BASE_PATH=/me SITE_ORIGIN=https://example.test GOATCOUNTER_URL=http://localhost:4174/gc/count BUILD_DIR=build-test vite build",
 		"test:e2e": "yarn run build:test && playwright test",
+		"visualize": "node scripts/visualize-bundle.js sunburst",
 		"test": "yarn run check && yarn run lint && yarn run test:e2e"
 	},
 	"devDependencies": {
@@ -51,6 +52,7 @@
 		"monocart-coverage-reports": "3.3.1",
 		"prettier": "3.10.2",
 		"prettier-plugin-svelte": "4.2.0",
+		"rollup-plugin-visualizer": "7.3.0",
 		"satori": "0.64.3",
 		"sharp": "0.35.6",
 		"svelte": "5.60.2",
