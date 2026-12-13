@@ -38,6 +38,13 @@ yarn dev --open
 | `yarn test`           | `check` + `lint` + `test:e2e`                      |
 | `yarn clean:branches` | Deletes local branches whose remote branch is gone |
 
+## Bundle visualization
+
+Run `yarn visualize` to build the site and open a treemap of its JavaScript bundles. Reports are saved under
+`coverage-reports/bundle-visualizer/`; the visualization build uses a separate output directory
+and does not add reports to the deployable site.
+The report covers the generated server bundle; this prerendered site has no client-side app bundle.
+
 ## Project structure
 
 ```
