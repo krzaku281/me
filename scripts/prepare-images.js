@@ -9,6 +9,8 @@
  *
  * Run: node scripts/prepare-images.js [name ...]   (no names = all photos)
  */
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 /** Largest width the site uses (see the ?w= list in src/lib/images/index.ts). */
@@ -115,37 +117,41 @@ const PHOTOS = {
 };
 
 /** A box that hides its content: pixelated, then blurred, or a solid block. */
-async function cover(image, { fill, ...box }) {
+async function cover(image, { fill, ...box }, sharpImpl) {
 	if (fill) {
 		const { width, height } = box;
-		return sharp({ create: { width, height, channels: 3, background: fill } })
+		return sharpImpl({ create: { width, height, channels: 3, background: fill } })
 			.png()
 			.toBuffer();
 	}
-	const tiny = await sharp(image)
+	const tiny = await sharpImpl(image)
 		.extract(box)
 		.resize(Math.max(1, Math.round(box.width / 12)), Math.max(1, Math.round(box.height / 12)))
 		.toBuffer();
-	return sharp(tiny)
+	return sharpImpl(tiny)
 		.resize(box.width, box.height)
 		.blur(Math.max(box.width, box.height) / 6)
 		.png()
 		.toBuffer();
 }
 
-async function prepare(name, { src, rotate, crop, redact = [], width = WIDTH, tone }) {
+export async function preparePhoto(
+	name,
+	{ src, rotate, crop, redact = [], width = WIDTH, tone },
+	{ outDir = OUT_DIR, sharpImpl = sharp, log = console.log } = {}
+) {
 	// rotate() without an angle applies the EXIF orientation
-	let image = await sharp(src).rotate(rotate).toBuffer();
+	let image = await sharpImpl(src).rotate(rotate).toBuffer();
 
 	if (redact.length) {
-		const layers = await Promise.all(redact.map((box) => cover(image, box)));
-		image = await sharp(image)
+		const layers = await Promise.all(redact.map((box) => cover(image, box, sharpImpl)));
+		image = await sharpImpl(image)
 			.composite(layers.map((input, i) => ({ input, left: redact[i].left, top: redact[i].top })))
 			.toBuffer();
 	}
-	if (crop) image = await sharp(image).extract(crop).toBuffer();
+	if (crop) image = await sharpImpl(image).extract(crop).toBuffer();
 
-	let output = sharp(image).resize({ width, withoutEnlargement: true });
+	let output = sharpImpl(image).resize({ width, withoutEnlargement: true });
 	if (tone) {
 		const { gains = [1, 1, 1], contrast = 1, lift = 0, brightness = 1, saturation = 1 } = tone;
 		output = output
@@ -157,15 +163,24 @@ async function prepare(name, { src, rotate, crop, redact = [], width = WIDTH, to
 			.sharpen({ sigma: 0.6 });
 	}
 
-	const out = `${OUT_DIR}/${name}.jpg`;
+	const out = `${outDir}/${name}.jpg`;
 	const info = await output.jpeg({ quality: 85, mozjpeg: true }).toFile(out);
-	console.log(`${out}: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB`);
+	log(`${out}: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB`);
 }
 
-const names = process.argv.slice(2);
-const unknown = names.filter((name) => !(name in PHOTOS));
-if (unknown.length) throw new Error(`Unknown photo(s): ${unknown.join(', ')}`);
+export async function prepareImages(
+	names = process.argv.slice(2),
+	{ photos = PHOTOS, ...options } = {}
+) {
+	const unknown = names.filter((name) => !(name in photos));
+	if (unknown.length) throw new Error(`Unknown photo(s): ${unknown.join(', ')}`);
 
-for (const name of names.length ? names : Object.keys(PHOTOS)) {
-	await prepare(name, PHOTOS[name]);
+	for (const name of names.length ? names : Object.keys(photos)) {
+		await preparePhoto(name, photos[name], options);
+	}
 }
+
+const isDirectExecution =
+	process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (isDirectExecution) await prepareImages();
