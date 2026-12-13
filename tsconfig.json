@@ -2,6 +2,10 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
+		"paths": {
+			"@me/e2e/*": ["./e2e/*"],
+			"@me/*": ["./src/*"]
+		},
 		"types": ["$app/types", "node"]
 	},
 	"include": [

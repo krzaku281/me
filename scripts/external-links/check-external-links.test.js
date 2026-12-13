@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+
 import { isCertificateError } from './external-link-errors.js';
 
 test('recognizes a hostname mismatch in a nested fetch error', () => {

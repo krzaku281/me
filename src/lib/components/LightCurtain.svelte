@@ -7,8 +7,8 @@
 	 * Pure CSS on elements rendered at build time; no client JavaScript besides intro.js.
 	 * To remove the effect, delete <LightCurtain /> from src/routes/[lang=lang]/+page.svelte.
 	 */
-	import intro from '#lib/client/intro.js?script';
-	import InlineScript from './InlineScript.svelte';
+	import intro from '@me/lib/client/intro.js?script';
+	import InlineScript from '@me/lib/components/InlineScript.svelte';
 
 	// Seeded random numbers: the same pattern on every build (no hydration, no flicker)
 	function random(seed: number) {

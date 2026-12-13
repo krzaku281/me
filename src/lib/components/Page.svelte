@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { navLabel, pageLead, pageTitle } from '#lib/i18n/index.ts';
-	import { NAVIGATION, type PageId } from '#lib/i18n/routes.ts';
+
+	import { navLabel, pageLead, pageTitle } from '@me/lib/i18n/index.ts';
+	import { NAVIGATION, type PageId } from '@me/lib/i18n/routes.ts';
 
 	interface Props {
 		id: PageId;

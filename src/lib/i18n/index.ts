@@ -1,7 +1,8 @@
+import type { Locale } from '@me/lib/i18n/config';
+
 import { resolve } from '$app/paths';
-import { m } from '#lib/paraglide/messages.js';
-import type { Locale } from './config';
-import { localizedPath, type GroupId, type PageId } from './routes';
+import { type GroupId, localizedPath, type PageId } from '@me/lib/i18n/routes';
+import { m } from '@me/lib/paraglide/messages.js';
 
 // Our paths come from the route table, not from route ids, so resolve() gets a plain pathname.
 const resolvePath = resolve as (pathname: string) => ReturnType<typeof resolve>;

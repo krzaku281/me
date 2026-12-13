@@ -1,5 +1,14 @@
-import { PAGE_IDS } from '../src/lib/i18n/routes.ts';
-import { LOCALES, chooseLanguage, expect, h1, overflowX, pagePath, test, url } from './fixtures.ts';
+import {
+	chooseLanguage,
+	expect,
+	h1,
+	LOCALES,
+	overflowX,
+	pagePath,
+	test,
+	url
+} from '@me/e2e/fixtures.ts';
+import { PAGE_IDS } from '@me/lib/i18n/routes.ts';
 
 /** Budget: everything a phone downloads on a page, scrolled to the end. */
 const PAGE_WEIGHT = 200 * 1024;

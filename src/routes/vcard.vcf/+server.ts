@@ -1,8 +1,9 @@
+import { iconSvg } from '@me/lib/brand.ts';
+import { DEFAULT_LOCALE } from '@me/lib/i18n/config.ts';
+import { localizedPath } from '@me/lib/i18n/routes.ts';
+import { SITE } from '@me/lib/site.ts';
 import sharp from 'sharp';
-import { iconSvg } from '#lib/brand.ts';
-import { DEFAULT_LOCALE } from '#lib/i18n/config.ts';
-import { localizedPath } from '#lib/i18n/routes.ts';
-import { SITE } from '#lib/site.ts';
+
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { pageHref } from '#lib/i18n/index.ts';
-	import { LANGUAGE_NAMES, LOCALES, textDirection, type Locale } from '#lib/i18n/config.ts';
-	import type { PageId } from '#lib/i18n/routes.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import type { PageId } from '@me/lib/i18n/routes.ts';
+
+	import { LANGUAGE_NAMES, type Locale, LOCALES, textDirection } from '@me/lib/i18n/config.ts';
+	import { pageHref } from '@me/lib/i18n/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 
 	// Native <details> (works without JS), in the same name="nav" group as the menu
 	// dropdowns, so only one is open at a time. Desktop: compact "PL" button with a two-column list.

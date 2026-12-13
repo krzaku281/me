@@ -1,5 +1,6 @@
 import { visualizer } from 'rollup-plugin-visualizer';
 import { mergeConfig } from 'vite';
+
 import viteConfig from './vite.config.ts';
 
 const templates = [

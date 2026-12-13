@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Page from '#lib/components/Page.svelte';
-	import { m } from '#lib/paraglide/messages.js';
-	import { SITE } from '#lib/site.ts';
+	import Page from '@me/lib/components/Page.svelte';
+	import { m } from '@me/lib/paraglide/messages.js';
+	import { SITE } from '@me/lib/site.ts';
 
 	/** Profiles in display order; the link text is the address without the protocol. */
 	const profiles = [

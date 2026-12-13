@@ -7,7 +7,7 @@
  * Public URLs use the slugs of the given language: /pl/edukacja/inzynier/.
  * Plain TS with no SvelteKit imports, so vite.config.ts can load it.
  */
-import { LOCALES, isLocale, type Locale } from './config.ts';
+import { isLocale, type Locale, LOCALES } from '#lib/i18n/config.ts';
 
 /**
  * URL slug per language. Languages without one use the English slug: non-Latin scripts

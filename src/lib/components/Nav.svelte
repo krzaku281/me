@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { ICON_PATH, ICON_SIZE } from '#lib/brand.ts';
-	import { navLabel, pageHref } from '#lib/i18n/index.ts';
-	import type { Locale } from '#lib/i18n/config.ts';
-	import { NAVIGATION, type PageId } from '#lib/i18n/routes.ts';
-	import { m } from '#lib/paraglide/messages.js';
-	import LanguageSwitcher from './LanguageSwitcher.svelte';
+	import type { Locale } from '@me/lib/i18n/config.ts';
+
+	import { ICON_PATH, ICON_SIZE } from '@me/lib/brand.ts';
+	import LanguageSwitcher from '@me/lib/components/LanguageSwitcher.svelte';
+	import { navLabel, pageHref } from '@me/lib/i18n/index.ts';
+	import { NAVIGATION, type PageId } from '@me/lib/i18n/routes.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 
 	// Rendered to plain HTML (no client JS). Mobile menu: native popover.
 	// Groups: native <details>; src/lib/client/site.js only adds hover and outside-click closing.

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Certificates from '#lib/components/Certificates.svelte';
-	import Page from '#lib/components/Page.svelte';
-	import Photo from '#lib/components/Photo.svelte';
-	import { images, scans } from '#lib/images/index.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import Certificates from '@me/lib/components/Certificates.svelte';
+	import Page from '@me/lib/components/Page.svelte';
+	import Photo from '@me/lib/components/Photo.svelte';
+	import { images, scans } from '@me/lib/images/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 
 	/** Personal bests. `iso`: the time as an ISO 8601 duration, for <time datetime>. */
 	const records = [

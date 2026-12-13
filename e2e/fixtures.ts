@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs';
+import coverageOptions from '@me/e2e/coverage-config.ts';
+import { LANGUAGE_NAMES, type Locale, LOCALES } from '@me/lib/i18n/config.ts';
+import { allPaths, localizedPath, type PageId } from '@me/lib/i18n/routes.ts';
 import { test as base, expect, type Page } from '@playwright/test';
 import { MCR } from 'monocart-coverage-reports';
-import { LANGUAGE_NAMES, LOCALES, type Locale } from '../src/lib/i18n/config.ts';
-import { allPaths, localizedPath, type PageId } from '../src/lib/i18n/routes.ts';
-import coverageOptions from './coverage-config.ts';
+import { readFileSync } from 'node:fs';
 
 /** Must match BASE_PATH / SITE_ORIGIN / GOATCOUNTER_URL in the `build:test` script. */
 export const BASE = '/me';

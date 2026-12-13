@@ -1,5 +1,6 @@
 import type { Reroute } from '@sveltejs/kit/hooks';
-import { toInternalPath } from '#lib/i18n/routes.ts';
+
+import { toInternalPath } from '@me/lib/i18n/routes.ts';
 
 const base = __BASE_PATH__;
 

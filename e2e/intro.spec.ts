@@ -1,4 +1,4 @@
-import { expect, test, url } from './fixtures.ts';
+import { expect, test, url } from '@me/e2e/fixtures.ts';
 
 const curtain = '.curtain';
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import LightCurtain from '#lib/components/LightCurtain.svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import LightCurtain from '@me/lib/components/LightCurtain.svelte';
+	import { m } from '@me/lib/paraglide/messages.js';
 </script>
 
 <section class="hero">

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Certificates from '#lib/components/Certificates.svelte';
-	import Page from '#lib/components/Page.svelte';
-	import TextWithLink from '#lib/components/TextWithLink.svelte';
-	import { scans } from '#lib/images/index.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import Certificates from '@me/lib/components/Certificates.svelte';
+	import Page from '@me/lib/components/Page.svelte';
+	import TextWithLink from '@me/lib/components/TextWithLink.svelte';
+	import { scans } from '@me/lib/images/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 </script>
 
 <Page id="prana">

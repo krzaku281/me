@@ -1,12 +1,14 @@
+import type { GroupId, PageId } from '@me/lib/i18n/routes.ts';
+
+import { LOGO_PATH, LOGO_SIZE } from '@me/lib/brand.ts';
+import { textDirection, toLocale } from '@me/lib/i18n/config.ts';
+import { navLabel } from '@me/lib/i18n/index.ts';
+import { m } from '@me/lib/paraglide/messages.js';
+import { familyList, fontsFor, primaryFamily } from '@me/lib/server/og-fonts.ts';
+import { SITE } from '@me/lib/site.ts';
 import satori from 'satori';
 import sharp from 'sharp';
-import { LOGO_PATH, LOGO_SIZE } from '#lib/brand.ts';
-import { navLabel } from '#lib/i18n/index.ts';
-import { textDirection, toLocale } from '#lib/i18n/config.ts';
-import type { GroupId, PageId } from '#lib/i18n/routes.ts';
-import { m } from '#lib/paraglide/messages.js';
-import { familyList, fontsFor, primaryFamily } from '#lib/server/og-fonts.ts';
-import { SITE } from '#lib/site.ts';
+
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

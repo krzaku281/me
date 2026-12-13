@@ -1,15 +1,15 @@
+import { type APIRequestContext, expect, test } from '@playwright/test';
 /**
  * Checks of the built files over HTTP, without a browser: fast enough to cover every page
  * in every language. Browser behaviour is tested in the other spec files.
  */
+import { ALL_PAGES, BASE, LOCALES, ORIGIN, url } from '@me/e2e/fixtures.ts';
+import { DEFAULT_LOCALE, type Locale, OG_LOCALES, textDirection } from '@me/lib/i18n/config.ts';
+import { localizedPath, ogImagePath, PAGE_IDS, type PageId } from '@me/lib/i18n/routes.ts';
+import { SITE } from '@me/lib/site.ts';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { expect, test, type APIRequestContext } from '@playwright/test';
-import { DEFAULT_LOCALE, OG_LOCALES, textDirection, type Locale } from '../src/lib/i18n/config.ts';
-import { PAGE_IDS, localizedPath, ogImagePath, type PageId } from '../src/lib/i18n/routes.ts';
-import { SITE } from '../src/lib/site.ts';
-import { ALL_PAGES, BASE, LOCALES, ORIGIN, url } from './fixtures.ts';
 
 /** Budgets. Raising one should be a conscious decision. */
 const BUDGET = {

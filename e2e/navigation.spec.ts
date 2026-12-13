@@ -1,5 +1,5 @@
+import { expect, h1, LANGUAGE_NAMES, test, url } from '@me/e2e/fixtures.ts';
 import { test as baseTest } from '@playwright/test';
-import { LANGUAGE_NAMES, expect, h1, test, url } from './fixtures.ts';
 
 test.describe('desktop menu', () => {
 	// Regression: the dropdown used to close while the mouse crossed the gap to the list.
