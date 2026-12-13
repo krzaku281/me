@@ -1,10 +1,11 @@
-import { readFileSync } from 'node:fs';
-import { relative } from 'node:path';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
-import { enhancedImages } from '@sveltejs/enhanced-img';
 import adapter from '@sveltejs/adapter-static';
+import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { readFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 import { defineConfig, minifySync, type Plugin } from 'vite';
+
 import { allPaths, ogImagePaths } from './src/lib/i18n/routes.ts';
 import { SITE } from './src/lib/site.ts';
 
@@ -41,6 +42,12 @@ function inlineScripts(): Plugin {
 }
 
 export default defineConfig({
+	resolve: {
+		alias: [
+			{ find: '@me/e2e', replacement: resolve(import.meta.dirname, 'e2e') },
+			{ find: '@me', replacement: resolve(import.meta.dirname, 'src') }
+		]
+	},
 	// Source maps let the e2e coverage map the prerendered server code back to src/
 	// (see e2e/coverage-config.ts). Test builds only: the site does not ship them.
 	build: { sourcemap: process.env.COVERAGE === '1' },

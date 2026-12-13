@@ -1,8 +1,8 @@
 <script lang="ts">
-	import InlineScript from '#lib/components/InlineScript.svelte';
-	import { pageHref } from '#lib/i18n/index.ts';
-	import { DEFAULT_LOCALE, LOCALES, textDirection } from '#lib/i18n/config.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import InlineScript from '@me/lib/components/InlineScript.svelte';
+	import { DEFAULT_LOCALE, LOCALES, textDirection } from '@me/lib/i18n/config.ts';
+	import { pageHref } from '@me/lib/i18n/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 
 	// GitHub Pages serves this file for every unknown URL. The page shows one block per
 	// language; the script keeps the one matching the URL (/pl/..., /de/...). Without JS all show.

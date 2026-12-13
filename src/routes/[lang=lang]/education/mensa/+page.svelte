@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Facts from '#lib/components/Facts.svelte';
-	import Page from '#lib/components/Page.svelte';
-	import { images } from '#lib/images/index.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import Facts from '@me/lib/components/Facts.svelte';
+	import Page from '@me/lib/components/Page.svelte';
+	import { images } from '@me/lib/images/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 </script>
 
 <Page id="mensa">

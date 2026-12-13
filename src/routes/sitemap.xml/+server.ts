@@ -1,5 +1,6 @@
-import { DEFAULT_LOCALE, LOCALES } from '#lib/i18n/config.ts';
-import { PAGE_IDS, localizedPath } from '#lib/i18n/routes.ts';
+import { DEFAULT_LOCALE, LOCALES } from '@me/lib/i18n/config.ts';
+import { localizedPath, PAGE_IDS } from '@me/lib/i18n/routes.ts';
+
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

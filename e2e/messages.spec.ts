@@ -1,11 +1,11 @@
+import { expect, test } from '@playwright/test';
 /**
  * Translations, checked from the message files (no browser). Paraglide silently falls back
  * to English when a key is missing, so a gap would otherwise go unnoticed.
  */
+import { LOCALES } from '@me/e2e/fixtures.ts';
+import { LANGUAGE_NAMES, OG_LOCALES } from '@me/lib/i18n/config.ts';
 import { readdirSync, readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { LANGUAGE_NAMES, OG_LOCALES } from '../src/lib/i18n/config.ts';
-import { LOCALES } from './fixtures.ts';
 
 type Tree = { [key: string]: string | Tree };
 const flatten = (tree: Tree, prefix = ''): [string, string][] =>

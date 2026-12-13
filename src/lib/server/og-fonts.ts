@@ -10,9 +10,10 @@
  * - the first font decides which font the spaces come from; with a Latin font first,
  *   spaces between Arabic or Persian words get lost. So the script's own font goes first.
  */
+import type { Locale } from '@me/lib/i18n/config.ts';
+
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { Locale } from '#lib/i18n/config.ts';
 
 type Family =
 	| 'Fira Mono'

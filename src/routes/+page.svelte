@@ -1,16 +1,16 @@
 <script lang="ts">
-	import redirect from '#lib/client/redirect.js?script';
-	import InlineScript from '#lib/components/InlineScript.svelte';
+	import redirect from '@me/lib/client/redirect.js?script';
+	import InlineScript from '@me/lib/components/InlineScript.svelte';
 	import {
 		DEFAULT_LOCALE,
 		LANGUAGE_NAMES,
 		LOCALES,
 		STORAGE_KEY,
 		textDirection
-	} from '#lib/i18n/config.ts';
-	import { pageHref } from '#lib/i18n/index.ts';
-	import { m } from '#lib/paraglide/messages.js';
-	import { SITE } from '#lib/site.ts';
+	} from '@me/lib/i18n/config.ts';
+	import { pageHref } from '@me/lib/i18n/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
+	import { SITE } from '@me/lib/site.ts';
 </script>
 
 <svelte:head>

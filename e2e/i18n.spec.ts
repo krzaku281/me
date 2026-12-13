@@ -1,4 +1,4 @@
-import { chooseLanguage, expect, h1, message, test, url } from './fixtures.ts';
+import { chooseLanguage, expect, h1, message, test, url } from '@me/e2e/fixtures.ts';
 
 test.describe('language detection on "/"', () => {
 	// Each case is a different rule of src/lib/client/redirect.js

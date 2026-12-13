@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Page from '#lib/components/Page.svelte';
-	import Photo from '#lib/components/Photo.svelte';
-	import { images } from '#lib/images/index.ts';
-	import { m } from '#lib/paraglide/messages.js';
-	import { SITE } from '#lib/site.ts';
+	import Page from '@me/lib/components/Page.svelte';
+	import Photo from '@me/lib/components/Photo.svelte';
+	import { images } from '@me/lib/images/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
+	import { SITE } from '@me/lib/site.ts';
 </script>
 
 <Page id="youtube">

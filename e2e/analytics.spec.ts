@@ -1,5 +1,6 @@
 import type { APIRequestContext } from '@playwright/test';
-import { expect, test, url } from './fixtures.ts';
+
+import { expect, test, url } from '@me/e2e/fixtures.ts';
 
 // The test build points GoatCounter at e2e/server.js (/gc/count), which records hits.
 type Hit = Record<string, string>;

@@ -1,6 +1,7 @@
-import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { LOCALES, expect, test, url } from './fixtures.ts';
+
+import AxeBuilder from '@axe-core/playwright';
+import { expect, LOCALES, test, url } from '@me/e2e/fixtures.ts';
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 

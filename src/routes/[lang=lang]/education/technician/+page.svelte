@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Certificates from '#lib/components/Certificates.svelte';
-	import Facts from '#lib/components/Facts.svelte';
-	import Page from '#lib/components/Page.svelte';
-	import { scans } from '#lib/images/index.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import Certificates from '@me/lib/components/Certificates.svelte';
+	import Facts from '@me/lib/components/Facts.svelte';
+	import Page from '@me/lib/components/Page.svelte';
+	import { scans } from '@me/lib/images/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 </script>
 
 <Page id="technician">

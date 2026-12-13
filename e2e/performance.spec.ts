@@ -1,4 +1,4 @@
-import { expect, test, url } from './fixtures.ts';
+import { expect, test, url } from '@me/e2e/fixtures.ts';
 
 /** Budgets on the local test server (no network latency), with room for slow CI machines. */
 const BUDGET = { lcp: 500, cls: 0.01 };

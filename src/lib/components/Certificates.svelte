@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '@me/lib/paraglide/messages.js';
 
 	// Rendered to plain HTML (no client JS). The enlarged view is a native popover:
 	// Esc, a click outside or the close button hide it. Its image loads only when opened.

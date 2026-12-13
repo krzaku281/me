@@ -2,7 +2,7 @@
  * Smoke test in WebKit (Safari's engine): the parts that rely on newer browser features.
  * Everything else is covered in Chromium.
  */
-import { chooseLanguage, expect, h1, test, url } from './fixtures.ts';
+import { chooseLanguage, expect, h1, test, url } from '@me/e2e/fixtures.ts';
 
 test('pages render without errors under the CSP', async ({ page }) => {
 	for (const path of ['/', '/pl/', '/fa/sport/running/', '/ja/growth/reiki/', '/de/nope/']) {

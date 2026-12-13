@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { pageHref } from '#lib/i18n/index.ts';
-	import { DEFAULT_LOCALE } from '#lib/i18n/config.ts';
-	import { localeFromPath } from '#lib/i18n/routes.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import { DEFAULT_LOCALE } from '@me/lib/i18n/config.ts';
+	import { pageHref } from '@me/lib/i18n/index.ts';
+	import { localeFromPath } from '@me/lib/i18n/routes.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 
 	// Unknown URLs match no route, so take the language from the URL itself.
 	const locale = $derived(

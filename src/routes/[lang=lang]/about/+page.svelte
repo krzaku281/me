@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Page from '#lib/components/Page.svelte';
-	import { images } from '#lib/images/index.ts';
-	import { navLabel, pageHref } from '#lib/i18n/index.ts';
-	import { toLocale } from '#lib/i18n/config.ts';
-	import { m } from '#lib/paraglide/messages.js';
+	import Page from '@me/lib/components/Page.svelte';
+	import { toLocale } from '@me/lib/i18n/config.ts';
+	import { navLabel, pageHref } from '@me/lib/i18n/index.ts';
+	import { images } from '@me/lib/images/index.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
 
 	const locale = $derived(toLocale(page.params.lang));
 

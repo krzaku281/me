@@ -1,5 +1,5 @@
+import { faviconSvg, ICON_SIZE } from '@me/lib/brand.ts';
 import sharp from 'sharp';
-import { ICON_SIZE, faviconSvg } from '#lib/brand.ts';
 
 export const prerender = true;
 export const trailingSlash = 'never';

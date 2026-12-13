@@ -1,9 +1,10 @@
-import prettier from 'eslint-config-prettier';
-import path from 'node:path';
 import js from '@eslint/js';
+import prettier from 'eslint-config-prettier';
+import perfectionist from 'eslint-plugin-perfectionist';
 import svelte from 'eslint-plugin-svelte';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
+import path from 'node:path';
 import ts from 'typescript-eslint';
 
 const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
@@ -15,6 +16,13 @@ export default defineConfig(
 	svelte.configs.recommended,
 	prettier,
 	svelte.configs.prettier,
+	{
+		plugins: { perfectionist },
+		rules: {
+			'perfectionist/sort-imports': ['error', { type: 'natural', partitionByComment: true }],
+			'perfectionist/sort-named-imports': ['error', { type: 'natural' }]
+		}
+	},
 	{
 		languageOptions: { globals: { ...globals.browser, ...globals.node } },
 		rules: {
@@ -31,6 +39,22 @@ export default defineConfig(
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser
 			}
+		}
+	},
+	{
+		files: ['src/**/*.{js,ts,svelte}', 'e2e/**/*.{js,ts}'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						{
+							group: ['../**'],
+							message: 'Use an @me/... alias for project imports.'
+						}
+					]
+				}
+			]
 		}
 	},
 	{

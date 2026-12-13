@@ -1,8 +1,9 @@
 import type { Handle } from '@sveltejs/kit/hooks';
+
 import { getRequestEvent } from '$app/server';
-import { locales, overwriteGetLocale } from '#lib/paraglide/runtime.js';
-import { DEFAULT_LOCALE, LOCALES, textDirection, toLocale } from '#lib/i18n/config.ts';
-import { withCsp } from '#lib/server/csp.ts';
+import { DEFAULT_LOCALE, LOCALES, textDirection, toLocale } from '@me/lib/i18n/config.ts';
+import { locales, overwriteGetLocale } from '@me/lib/paraglide/runtime.js';
+import { withCsp } from '@me/lib/server/csp.ts';
 
 if (locales.join() !== LOCALES.join()) {
 	throw new Error(

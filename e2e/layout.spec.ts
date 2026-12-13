@@ -1,16 +1,16 @@
-import { LOCALES, type Locale } from '../src/lib/i18n/config.ts';
-import { PAGE_IDS } from '../src/lib/i18n/routes.ts';
 import {
-	LANGUAGE_NAMES,
 	expect,
 	h1,
+	LANGUAGE_NAMES,
 	letterSpaced,
 	message,
 	overflowX,
 	pagePath,
 	test,
 	url
-} from './fixtures.ts';
+} from '@me/e2e/fixtures.ts';
+import { type Locale, LOCALES } from '@me/lib/i18n/config.ts';
+import { PAGE_IDS } from '@me/lib/i18n/routes.ts';
 
 const fontFamily = (page: import('@playwright/test').Page) =>
 	page.evaluate(() => getComputedStyle(document.body).fontFamily);

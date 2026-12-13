@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import site from '#lib/client/site.js?script';
-	import InlineScript from '#lib/components/InlineScript.svelte';
-	import Nav from '#lib/components/Nav.svelte';
-	import { SCHOOLS } from '#lib/content/education.ts';
-	import { pageHref, pageLead, pageTitle } from '#lib/i18n/index.ts';
-	import { DEFAULT_LOCALE, LOCALES, OG_LOCALES, STORAGE_KEY, toLocale } from '#lib/i18n/config.ts';
-	import { ogImagePath, pageIdFromRouteId } from '#lib/i18n/routes.ts';
-	import { m } from '#lib/paraglide/messages.js';
-	import { SITE } from '#lib/site.ts';
+	import { page } from '$app/state';
+	import site from '@me/lib/client/site.js?script';
+	import InlineScript from '@me/lib/components/InlineScript.svelte';
+	import Nav from '@me/lib/components/Nav.svelte';
+	import { SCHOOLS } from '@me/lib/content/education.ts';
+	import { DEFAULT_LOCALE, LOCALES, OG_LOCALES, STORAGE_KEY, toLocale } from '@me/lib/i18n/config.ts';
+	import { pageHref, pageLead, pageTitle } from '@me/lib/i18n/index.ts';
+	import { ogImagePath, pageIdFromRouteId } from '@me/lib/i18n/routes.ts';
+	import { m } from '@me/lib/paraglide/messages.js';
+	import { SITE } from '@me/lib/site.ts';
 
 	let { children } = $props();
 

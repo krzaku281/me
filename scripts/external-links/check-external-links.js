@@ -1,4 +1,5 @@
 import { appendFileSync } from 'node:fs';
+
 import { isCertificateError } from './external-link-errors.js';
 
 const SITE_URL = new URL('https://krzaku281.github.io/me/');

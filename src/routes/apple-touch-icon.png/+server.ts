@@ -1,5 +1,5 @@
+import { iconSvg } from '@me/lib/brand.ts';
 import sharp from 'sharp';
-import { iconSvg } from '#lib/brand.ts';
 
 export const prerender = true;
 export const trailingSlash = 'never';

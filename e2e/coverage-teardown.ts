@@ -1,8 +1,8 @@
+import coverageOptions, { buildCoverageDir, coverageOutputDir } from '@me/e2e/coverage-config.ts';
+import { MCR } from 'monocart-coverage-reports';
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { MCR } from 'monocart-coverage-reports';
-import coverageOptions, { buildCoverageDir, coverageOutputDir } from './coverage-config.ts';
 
 export default async function generateCoverage() {
 	const mcr = MCR(coverageOptions);

@@ -1,7 +1,8 @@
+import type { CoverageReportOptions } from 'monocart-coverage-reports';
+
 import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { minifySync } from 'vite';
-import type { CoverageReportOptions } from 'monocart-coverage-reports';
 
 export const coverageOutputDir = resolve('coverage-reports/e2e');
 

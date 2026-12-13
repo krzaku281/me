@@ -1,4 +1,4 @@
-import { faviconSvg } from '#lib/brand.ts';
+import { faviconSvg } from '@me/lib/brand.ts';
 
 export const prerender = true;
 export const trailingSlash = 'never';
