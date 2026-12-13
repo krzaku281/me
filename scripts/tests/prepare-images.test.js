@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { prepareImages, preparePhoto } from './prepare-images.js';
+import { prepareImages, preparePhoto } from '../prepare-images.js';
 
 describe('prepareImages', () => {
 	let tempDir;
@@ -41,6 +41,22 @@ describe('prepareImages', () => {
 			'Unknown photo(s): missing'
 		);
 		expect(log).not.toHaveBeenCalled();
+	});
+
+	it('processes every configured photo when no names are supplied', async () => {
+		const directory = await makeTempDir();
+		const src = await makeSource(directory);
+		const log = vi.fn();
+
+		await prepareImages([], {
+			photos: { sample: { src } },
+			outDir: directory,
+			log
+		});
+
+		const { width, height } = await sharp(join(directory, 'sample.jpg')).metadata();
+		expect({ width, height }).toEqual({ width: 12, height: 8 });
+		expect(log).toHaveBeenCalledWith(expect.stringContaining('sample.jpg: 12x8,'));
 	});
 
 	it('crops, resizes, redacts, and writes the generated image to the requested directory', async () => {

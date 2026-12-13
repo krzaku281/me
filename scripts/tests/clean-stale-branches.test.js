@@ -4,7 +4,7 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn() }));
 
 import { execFileSync } from 'node:child_process';
 
-import { cleanStaleBranches, runGit } from './clean-stale-branches.js';
+import { cleanStaleBranches, runGit } from '../clean-stale-branches.js';
 
 describe('cleanStaleBranches', () => {
 	let log;

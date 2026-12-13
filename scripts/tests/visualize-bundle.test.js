@@ -1,9 +1,27 @@
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
-import { visualizeBundle } from './visualize-bundle.js';
+import { visualizeBundle } from '../visualize-bundle.js';
 
 describe('visualizeBundle', () => {
+	it('uses the default template when none is supplied', () => {
+		const spawn = vi.fn(() => ({ status: 0 }));
+		const log = vi.fn();
+
+		expect(visualizeBundle(undefined, { spawn, env: {}, log })).toBe(0);
+		expect(spawn).toHaveBeenCalledWith(
+			process.execPath,
+			[resolve('node_modules/vite/bin/vite.js'), 'build', '--config', 'vite.config.analyze.ts'],
+			{
+				env: {
+					BUNDLE_VISUALIZER_TEMPLATE: 'treemap',
+					BUILD_DIR: 'coverage-reports/bundle-visualizer/treemap'
+				},
+				stdio: 'inherit'
+			}
+		);
+	});
+
 	it.each(['treemap', 'sunburst', 'network', 'flamegraph', 'treemap-v2', 'treemap-3d'])(
 		'runs the analyzer with the %s template',
 		(template) => {

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { createAuditReport, writeAuditReport } from './report-yarn-audit.js';
+import { createAuditReport, writeAuditReport } from '../report-yarn-audit.js';
 
 const temporaryDirectories = [];
 
@@ -70,6 +70,37 @@ describe('createAuditReport', () => {
 		);
 		expect(report).toContain('other-package@4.5.6 | Not found in package.json');
 		expect(report).toContain('No HIGH or CRITICAL findings.');
+	});
+
+	it('finds direct dependencies across package sections and handles advisories without findings', () => {
+		const report = createAuditReport({
+			auditOutput: auditOutput({ info: 0, low: 1, moderate: 1, high: 0, critical: 0 }, [
+				{
+					severity: 'low',
+					module_name: 'dev-package',
+					title: 'Development dependency',
+					findings: [
+						{ version: '1.0.0', paths: ['dev-package>nested'] },
+						{ version: '2.0.0', paths: ['optional-package>nested'] },
+						{ version: '3.0.0', paths: ['peer-package>nested'] },
+						{ version: '4.0.0' }
+					]
+				},
+				{ severity: 'moderate', module_name: 'no-findings', title: 'No details' }
+			]),
+			packageJson: {
+				devDependencies: { 'dev-package': '1.0.0' },
+				optionalDependencies: { 'optional-package': '2.0.0' },
+				peerDependencies: { 'peer-package': '3.0.0' }
+			},
+			exitCode: 6
+		});
+
+		expect(report).toContain('dev-package@1.0.0 | dev-package');
+		expect(report).toContain('dev-package@2.0.0 | optional-package');
+		expect(report).toContain('dev-package@3.0.0 | peer-package');
+		expect(report).toContain('dev-package@4.0.0 | Not found in package.json');
+		expect(report).not.toContain('no-findings@');
 	});
 
 	it('flags high and critical vulnerabilities for review', () => {
