@@ -5,7 +5,13 @@
 	import InlineScript from '@me/lib/components/InlineScript.svelte';
 	import Nav from '@me/lib/components/Nav.svelte';
 	import { SCHOOLS } from '@me/lib/content/education.ts';
-	import { DEFAULT_LOCALE, LOCALES, OG_LOCALES, STORAGE_KEY, toLocale } from '@me/lib/i18n/config.ts';
+	import {
+		DEFAULT_LOCALE,
+		LOCALES,
+		OG_LOCALES,
+		STORAGE_KEY,
+		toLocale
+	} from '@me/lib/i18n/config.ts';
 	import { pageHref, pageLead, pageTitle } from '@me/lib/i18n/index.ts';
 	import { ogImagePath, pageIdFromRouteId } from '@me/lib/i18n/routes.ts';
 	import { m } from '@me/lib/paraglide/messages.js';

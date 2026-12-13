@@ -1,4 +1,13 @@
-import { chooseLanguage, expect, h1, LOCALES, overflowX, pagePath, test, url } from '@me/e2e/fixtures.ts';
+import {
+	chooseLanguage,
+	expect,
+	h1,
+	LOCALES,
+	overflowX,
+	pagePath,
+	test,
+	url
+} from '@me/e2e/fixtures.ts';
 import { PAGE_IDS } from '@me/lib/i18n/routes.ts';
 
 /** Budget: everything a phone downloads on a page, scrolled to the end. */
