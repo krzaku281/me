@@ -1,4 +1,5 @@
 import { appendFileSync } from 'node:fs';
+import { isCertificateError } from './external-link-errors.js';
 
 const SITE_URL = new URL('https://krzaku281.github.io/me/');
 const CONCURRENCY = 8;
@@ -119,7 +120,8 @@ async function main() {
 		return;
 	}
 
-	const problems = [];
+	const errors = [];
+	const warnings = [];
 	const sitemapUrl = new URL('sitemap.xml', SITE_URL);
 	const sitemap = await getText(sitemapUrl);
 	const pages = [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map(([, loc]) =>
@@ -132,13 +134,13 @@ async function main() {
 		try {
 			const url = new URL(page);
 			if (url.origin !== SITE_URL.origin || !url.pathname.startsWith(SITE_URL.pathname)) {
-				problems.push(`Unexpected sitemap URL: ${page}`);
+				errors.push(`Unexpected sitemap URL: ${page}`);
 				return;
 			}
 			const html = await getText(url);
-			for (const link of linksFrom(html, url, problems)) externalLinks.add(link);
+			for (const link of linksFrom(html, url, errors)) externalLinks.add(link);
 		} catch (error) {
-			problems.push(`Page check failed: ${error instanceof Error ? error.message : error}`);
+			errors.push(`Page check failed: ${error instanceof Error ? error.message : error}`);
 		}
 	});
 
@@ -147,9 +149,11 @@ async function main() {
 		try {
 			const status = await checkLink(url);
 			results.push({ url, status });
-			if (status >= 400) problems.push(`External link returned HTTP ${status}: ${url}`);
+			if (status >= 400) errors.push(`External link returned HTTP ${status}: ${url}`);
 		} catch (error) {
-			problems.push(error instanceof Error ? error.message : String(error));
+			const message = error instanceof Error ? error.message : String(error);
+			if (isCertificateError(error)) warnings.push(message);
+			else errors.push(message);
 		}
 	});
 
@@ -164,15 +168,25 @@ async function main() {
 					'| --- | --- |',
 					...results.map(({ url, status }) => `| ${status} | ${url} |`)
 				]
-			: []),
-		...(problems.length
-			? ['', '### Problems', ...problems.map((problem) => `- ${problem}`)]
-			: ['No problems found.'])
+			: [])
 	];
+	if (warnings.length) lines.push('', '### Warnings', ...warnings.map((warning) => `- ${warning}`));
+	if (errors.length) lines.push('', '### Errors', ...errors.map((error) => `- ${error}`));
+	if (warnings.length === 0 && errors.length === 0) lines.push('', 'No problems found.');
+
 	const report = `${lines.join('\n')}\n`;
 	console.log(report);
 	if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
-	if (problems.length) process.exitCode = 1;
+	if (process.env.GITHUB_ACTIONS === 'true') {
+		for (const warning of warnings) {
+			const message = warning
+				.replaceAll('%', '%25')
+				.replaceAll('\r', '%0D')
+				.replaceAll('\n', '%0A');
+			console.log(`::warning title=External link TLS certificate::${message}`);
+		}
+	}
+	if (errors.length) process.exitCode = 1;
 }
 
 await main();
