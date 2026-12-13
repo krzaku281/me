@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isCertificateError } from './external-link-errors.js';
+import { isCertificateError } from '../external-link-errors.js';
 
 describe('isCertificateError', () => {
 	it.each([
