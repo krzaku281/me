@@ -57,6 +57,16 @@ jobs:
 
       - run: yarn install --frozen-lockfile --ignore-scripts
 
+      - run: yarn run test:unit
+
+      - name: Upload unit coverage
+        if: always() && hashFiles('coverage-reports/unit/lcov.info') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-coverage
+          path: coverage-reports/unit/lcov.info
+          retention-days: 7
+
       - name: Cache optimized image variants
         uses: actions/cache@v4
         with:
@@ -167,6 +177,11 @@ jobs:
         with:
           name: e2e-coverage
           path: coverage-reports/e2e
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: unit-coverage
+          path: coverage-reports/unit
 
       - name: Analyze with SonarCloud
         uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0

@@ -1,4 +1,6 @@
 import { appendFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { isCertificateError } from './external-link-errors.js';
 
@@ -20,10 +22,10 @@ function isWarsawRunHour() {
 	);
 }
 
-async function fetchWithRetry(url, method = 'GET') {
+async function fetchWithRetry(url, method = 'GET', { fetchImpl = fetch, delayImpl = delay } = {}) {
 	for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
 		try {
-			const response = await fetch(url, {
+			const response = await fetchImpl(url, {
 				method,
 				redirect: 'follow',
 				signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -42,14 +44,14 @@ async function fetchWithRetry(url, method = 'GET') {
 				throw new Error(`${method} ${url}: ${reason}`, { cause: error });
 			}
 		}
-		await delay(attempt * 1000);
+		await delayImpl(attempt * 1000);
 	}
 
 	throw new Error(`Unable to fetch ${url}`);
 }
 
-async function getText(url) {
-	const response = await fetchWithRetry(url);
+async function getText(url, options) {
+	const response = await fetchWithRetry(url, 'GET', options);
 	if (!response.ok) {
 		await response.body?.cancel();
 		throw new Error(`${url}: HTTP ${response.status}`);
@@ -104,27 +106,35 @@ async function mapConcurrent(items, fn) {
 	);
 }
 
-async function checkLink(url) {
-	let response = await fetchWithRetry(url, 'HEAD');
+async function checkLink(url, options) {
+	let response = await fetchWithRetry(url, 'HEAD', options);
 	if ([403, 405, 501].includes(response.status)) {
 		await response.body?.cancel();
-		response = await fetchWithRetry(url);
+		response = await fetchWithRetry(url, 'GET', options);
 	}
 	const status = response.status;
 	await response.body?.cancel();
 	return status;
 }
 
-async function main() {
-	if (process.env.GITHUB_EVENT_NAME === 'schedule' && !isWarsawRunHour()) {
-		console.log('Skipping the UTC schedule slot outside 04:00-04:59 Europe/Warsaw.');
-		return;
+export async function runExternalLinkCheck({
+	env = process.env,
+	fetchImpl = fetch,
+	delayImpl = delay,
+	appendSummary = appendFileSync,
+	log = console.log,
+	isWithinSchedule = isWarsawRunHour
+} = {}) {
+	if (env.GITHUB_EVENT_NAME === 'schedule' && !isWithinSchedule()) {
+		log('Skipping the UTC schedule slot outside 04:00-04:59 Europe/Warsaw.');
+		return { skipped: true, errors: [], warnings: [], results: [], pages: 0, externalLinks: 0 };
 	}
 
 	const errors = [];
 	const warnings = [];
 	const sitemapUrl = new URL('sitemap.xml', SITE_URL);
-	const sitemap = await getText(sitemapUrl);
+	const options = { fetchImpl, delayImpl };
+	const sitemap = await getText(sitemapUrl, options);
 	const pages = [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map(([, loc]) =>
 		decodeHtml(loc.trim())
 	);
@@ -138,7 +148,7 @@ async function main() {
 				errors.push(`Unexpected sitemap URL: ${page}`);
 				return;
 			}
-			const html = await getText(url);
+			const html = await getText(url, options);
 			for (const link of linksFrom(html, url, errors)) externalLinks.add(link);
 		} catch (error) {
 			errors.push(`Page check failed: ${error instanceof Error ? error.message : error}`);
@@ -148,7 +158,7 @@ async function main() {
 	const results = [];
 	await mapConcurrent([...externalLinks], async (url) => {
 		try {
-			const status = await checkLink(url);
+			const status = await checkLink(url, options);
 			results.push({ url, status });
 			if (status >= 400) errors.push(`External link returned HTTP ${status}: ${url}`);
 		} catch (error) {
@@ -176,18 +186,31 @@ async function main() {
 	if (warnings.length === 0 && errors.length === 0) lines.push('', 'No problems found.');
 
 	const report = `${lines.join('\n')}\n`;
-	console.log(report);
-	if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
-	if (process.env.GITHUB_ACTIONS === 'true') {
+	log(report);
+	if (env.GITHUB_STEP_SUMMARY) appendSummary(env.GITHUB_STEP_SUMMARY, report);
+	if (env.GITHUB_ACTIONS === 'true') {
 		for (const warning of warnings) {
 			const message = warning
 				.replaceAll('%', '%25')
 				.replaceAll('\r', '%0D')
 				.replaceAll('\n', '%0A');
-			console.log(`::warning title=External link TLS certificate::${message}`);
+			log(`::warning title=External link TLS certificate::${message}`);
 		}
 	}
-	if (errors.length) process.exitCode = 1;
+	return {
+		skipped: false,
+		errors,
+		warnings,
+		results,
+		pages: pages.length,
+		externalLinks: externalLinks.size
+	};
 }
 
-await main();
+const isDirectExecution =
+	process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (isDirectExecution) {
+	const result = await runExternalLinkCheck();
+	if (result.errors.length) process.exitCode = 1;
+}

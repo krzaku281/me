@@ -34,8 +34,9 @@ yarn dev --open
 | `yarn check`          | Compiles messages, type-checks (svelte-check)      |
 | `yarn lint`           | Prettier, ESLint, knip (unused files and exports)  |
 | `yarn format`         | Formats all files with Prettier                    |
+| `yarn test:unit`      | Vitest script tests with V8 coverage               |
 | `yarn test:e2e`       | Test build into `build-test/`, then Playwright     |
-| `yarn test`           | `check` + `lint` + `test:e2e`                      |
+| `yarn test`           | `check` + `lint` + `test:unit` + `test:e2e`        |
 | `yarn clean:branches` | Deletes local branches whose remote branch is gone |
 
 ## Bundle visualization
@@ -106,6 +107,9 @@ Follow the steps at the top of `src/lib/i18n/config.ts`: the language code in
 
 ## Tests
 
+`yarn test:unit` runs Vitest tests for script helpers and writes
+`coverage-reports/unit/lcov.info`.
+
 `yarn test:e2e` builds the site with a GitHub Pages-like base path (`/me`) and runs four
 Playwright projects:
 
@@ -121,11 +125,12 @@ WebKit needs system libraries once: `sudo npx playwright install-deps webkit`. T
 
 The tests also collect code coverage (browser scripts and the prerender) into
 `coverage-reports/e2e/lcov.info` for SonarCloud.
+SonarCloud imports both the unit and E2E LCOV reports.
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: dependency audit, check and lint, e2e
-tests and the production build in parallel, then deployment to GitHub Pages and a SonarCloud
+Every push to `main` runs `.github/workflows/deploy.yml`: dependency audit, check and lint, unit
+and E2E tests, and the production build in parallel, then deployment to GitHub Pages and a SonarCloud
 analysis. The workflow sets `BASE_PATH` and `SITE_ORIGIN` from the Pages settings.
 
 Optional analytics: set `goatcounter` in `src/lib/site.ts` (or `GOATCOUNTER_URL` at build time)
