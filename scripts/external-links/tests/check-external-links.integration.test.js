@@ -15,42 +15,28 @@ function response(status, text = '') {
 }
 
 describe('runExternalLinkCheck', () => {
-	it('uses the Warsaw clock to skip scheduled runs outside the configured hour', async () => {
+	it('checks links for scheduled runs delayed past the scheduled hour', async () => {
 		vi.useFakeTimers();
 		vi.setSystemTime(new Date('2024-01-01T00:00:00Z'));
-		const fetchImpl = vi.fn();
-		const log = vi.fn();
+		const fetchImpl = vi.fn(async (url) =>
+			String(url) === sitemapUrl
+				? response(200, `<urlset><url><loc>${pageUrl}</loc></url></urlset>`)
+				: response(200, '<html></html>')
+		);
 
 		try {
 			const result = await runExternalLinkCheck({
 				env: { GITHUB_EVENT_NAME: 'schedule' },
 				fetchImpl,
-				log
+				log: vi.fn()
 			});
 
-			expect(result.skipped).toBe(true);
-			expect(fetchImpl).not.toHaveBeenCalled();
+			expect(result.skipped).toBe(false);
+			expect(result.pages).toBe(1);
+			expect(fetchImpl.mock.calls.map(([url]) => String(url))).toEqual([sitemapUrl, pageUrl]);
 		} finally {
 			vi.useRealTimers();
 		}
-	});
-
-	it('skips scheduled runs outside the configured hour without fetching', async () => {
-		const fetchImpl = vi.fn();
-		const log = vi.fn();
-
-		const result = await runExternalLinkCheck({
-			env: { GITHUB_EVENT_NAME: 'schedule' },
-			fetchImpl,
-			isWithinSchedule: () => false,
-			log
-		});
-
-		expect(result.skipped).toBe(true);
-		expect(fetchImpl).not.toHaveBeenCalled();
-		expect(log).toHaveBeenCalledWith(
-			'Skipping the UTC schedule slot outside 04:00-04:59 Europe/Warsaw.'
-		);
 	});
 
 	it('retries the sitemap, checks page links, and falls back from HEAD to GET', async () => {
