@@ -28,6 +28,33 @@ test.describe('language detection on "/"', () => {
 	}
 });
 
+test.describe('invalid saved language', () => {
+	test.use({ locale: 'de-DE' });
+
+	test('ignores an unknown saved code and uses browser or default fallback', async ({ page }) => {
+		await page.addInitScript(() => localStorage.setItem('lang', 'xx'));
+		await page.goto(url('/?utm_source=card#x'));
+		await expect(page).toHaveURL(url('/de/?utm_source=card#x'));
+	});
+});
+
+test.describe('blocked browser storage', () => {
+	test.use({ locale: 'de-DE' });
+
+	test('language redirect still works when localStorage throws', async ({ page }) => {
+		await page.addInitScript(() => {
+			Object.defineProperty(window, 'localStorage', {
+				configurable: true,
+				get: () => {
+					throw new DOMException('Storage blocked', 'SecurityError');
+				}
+			});
+		});
+		await page.goto(url('/?utm_source=storage#x'));
+		await expect(page).toHaveURL(url('/de/?utm_source=storage#x'));
+	});
+});
+
 test.describe('manual language choice', () => {
 	test.use({ locale: 'de-DE' });
 
@@ -76,4 +103,15 @@ test('404 page is shown in the language of the URL', async ({ page }) => {
 		await expect(page.locator('html')).toHaveAttribute('dir', dir);
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 	}
+});
+
+test('unknown locale falls back to English on the 404 page', async ({ page }) => {
+	const response = await page.goto(url('/xx/nope/'));
+	expect(response?.status()).toBe(404);
+	await expect(page.locator('[data-nf]:not([hidden]) h1')).toHaveText(
+		message('en', 'error.notFound')
+	);
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+	await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+	await expect(page.locator('[data-nf]:not([hidden]) a')).toHaveAttribute('href', url('/en/'));
 });
