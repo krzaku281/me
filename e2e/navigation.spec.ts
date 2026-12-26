@@ -1,7 +1,20 @@
-import { expect, h1, LANGUAGE_NAMES, test, url } from '@me/e2e/fixtures.ts';
+import { expect, h1, LANGUAGE_NAMES, message, test, url } from '@me/e2e/fixtures.ts';
 import { test as baseTest } from '@playwright/test';
 
 test.describe('desktop menu', () => {
+	test('a direct subpage marks the right top-level group and item', async ({ page }) => {
+		await page.goto(url('/en/sport/running/'));
+
+		await expect(page.locator('a.brand')).toHaveAttribute('href', url('/en/'));
+		await expect(page.locator('.group summary.active')).toContainText('Sport');
+		await expect(page.locator('.sub a[aria-current="page"]')).toHaveText('Running');
+		await expect(page.locator('#main-nav > .menu > li > a[aria-current="page"]')).toHaveCount(0);
+
+		await page.locator('.brand').click();
+		await expect(page).toHaveURL(url('/en/'));
+		await expect(h1(page)).toHaveText(message('en', 'page.home.title'));
+	});
+
 	// Regression: the dropdown used to close while the mouse crossed the gap to the list.
 	// Playwright's default move jumps in one step, so move in small steps, diagonally to the
 	// far end of the widest item, like a person does.
@@ -88,7 +101,28 @@ test.describe('certificates', () => {
 		await thumbs.first().click();
 		await viewer.getByRole('button').click();
 		await expect(viewer).toBeHidden();
+
+		await thumbs.first().click();
+		await page.mouse.click(10, 400);
+		await expect(viewer).toBeHidden();
 	});
+});
+
+test('about-page section cards lead to the first page of each section', async ({ page }) => {
+	await page.goto(url('/en/about/'));
+	const sections = [
+		{ name: 'Education', path: '/en/education/technician/' },
+		{ name: 'Sport', path: '/en/sport/club/' },
+		{ name: 'Growth', path: '/en/growth/prana/' },
+		{ name: 'YouTube', path: '/en/youtube/' }
+	];
+
+	for (const section of sections) {
+		await page.goto(url('/en/about/'));
+		await page.locator('main nav a').filter({ hasText: section.name }).click();
+		await expect(page).toHaveURL(url(section.path));
+		await expect(h1(page)).not.toBeEmpty();
+	}
 });
 
 baseTest.describe('without JavaScript', () => {

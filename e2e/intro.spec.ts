@@ -20,6 +20,20 @@ test.describe('start page intro', () => {
 		await expect(page.locator(curtain)).toBeHidden();
 	});
 
+	test('blocked sessionStorage leaves the intro disabled', async ({ page }) => {
+		await page.addInitScript(() => {
+			Object.defineProperty(window, 'sessionStorage', {
+				configurable: true,
+				get: () => {
+					throw new DOMException('Storage blocked', 'SecurityError');
+				}
+			});
+		});
+		await page.goto(url('/en/'));
+		await expect(page.locator('html')).not.toHaveAttribute('data-intro');
+		await expect(page.locator(curtain)).toBeHidden();
+	});
+
 	test.describe('with reduced motion', () => {
 		test.use({ reducedMotion: 'reduce' });
 

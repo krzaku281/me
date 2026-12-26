@@ -102,6 +102,106 @@ test('Speculation Rules prerender on hover; view transitions respect reduced mot
 	);
 });
 
+test('browsers without Speculation Rules prefetch only safe internal links', async ({ page }) => {
+	await page.addInitScript(() => {
+		Object.defineProperty(HTMLScriptElement, 'supports', {
+			configurable: true,
+			value: () => false
+		});
+	});
+	await page.goto(url('/en/'));
+	expect(await page.evaluate(() => HTMLScriptElement.supports('speculationrules'))).toBe(false);
+
+	await page.locator('#main-nav a[href="/me/en/about/"]').dispatchEvent('pointerover', {
+		pointerType: 'mouse'
+	});
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href))
+		)
+		.toContain('http://localhost:4174/me/en/about/');
+
+	await page.locator('#main-nav a[href="/me/en/youtube/"]').dispatchEvent('pointerover', {
+		pointerType: 'mouse'
+	});
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href))
+		)
+		.toContain('http://localhost:4174/me/en/youtube/');
+
+	await page.locator('#main-nav a[href="/me/en/about/"]').dispatchEvent('pointerover', {
+		pointerType: 'mouse'
+	});
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll(
+					(links) =>
+						links.filter((link) => (link as HTMLLinkElement).href.endsWith('/me/en/about/')).length
+				)
+		)
+		.toBe(1);
+
+	await page.locator('#main-nav a[href="/me/en/"]').dispatchEvent('pointerover', {
+		pointerType: 'mouse'
+	});
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href))
+		)
+		.not.toContain('http://localhost:4174/me/en/');
+
+	await page.goto(url('/en/contact/'));
+	await page.locator('main a[rel~="external"]').first().hover();
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href))
+		)
+		.not.toContain('https://www.linkedin.com/in/marekkrzak/');
+
+	await page.locator('main a.vcard').dispatchEvent('pointerover', {
+		pointerType: 'mouse'
+	});
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href))
+		)
+		.not.toContain('http://localhost:4174/me/vcard.vcf');
+
+	await page.locator('#main-nav a[href="/me/en/sport/running/"]').dispatchEvent('touchstart', {
+		touches: [{ identifier: 0, target: null }]
+	});
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href))
+		)
+		.toContain('http://localhost:4174/me/en/sport/running/');
+
+	await page.goto(url('/en/'));
+	await page.locator('#main-nav a[href="/me/en/growth/prana/"]').dispatchEvent('focusin');
+	await expect
+		.poll(() =>
+			page
+				.locator('head link[rel="prefetch"]')
+				.evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href))
+		)
+		.toContain('http://localhost:4174/me/en/growth/prana/');
+});
+
 test('CSP blocks a script injected into the page', async ({ page, consoleErrors }) => {
 	await page.goto(url('/en/'));
 	const ran = await page.evaluate(() => {
