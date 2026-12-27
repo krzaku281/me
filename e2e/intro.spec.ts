@@ -34,6 +34,20 @@ test.describe('start page intro', () => {
 		await expect(page.locator(curtain)).toBeHidden();
 	});
 
+	test('waits for a prerendered page to become visible', async ({ page }) => {
+		await page.addInitScript(() => {
+			Object.defineProperty(document, 'prerendering', {
+				configurable: true,
+				value: true
+			});
+		});
+		await page.goto(url('/en/'));
+		await expect(page.locator('html')).not.toHaveAttribute('data-intro');
+
+		await page.evaluate(() => document.dispatchEvent(new Event('prerenderingchange')));
+		await expect(page.locator('html')).toHaveAttribute('data-intro', '');
+	});
+
 	test.describe('with reduced motion', () => {
 		test.use({ reducedMotion: 'reduce' });
 
