@@ -267,10 +267,10 @@
   resolved "https://registry.yarnpkg.com/@fontsource/noto-sans-devanagari/-/noto-sans-devanagari-6.0.0.tgz#5358fb1eb5a4c4eb61305378b3392e937097ff48"
   integrity sha512-gDOWkfmsrB/ohAcqm3tH8VHktFpp6mm/ykY3E563Qs4ytUBWx6kZHqZPlyUUo0PVzsQgjW8HOJOjyMxBF3o2Bg==
 
-"@fontsource/noto-sans-jp@5.3.2":
-  version "5.3.2"
-  resolved "https://registry.yarnpkg.com/@fontsource/noto-sans-jp/-/noto-sans-jp-5.3.2.tgz#13d2ca9eac91b7dfdcf3a325702bf19d33868e4c"
-  integrity sha512-u0L7ctzYPVNcNXSgnclPMaf/VTTmT5bE4FucRZFpQKnezCx9Q2HNFBgMGy6U6FfYkxdymu5WWstp3dxicyRsnA==
+"@fontsource/noto-sans-jp@6.0.1":
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/noto-sans-jp/-/noto-sans-jp-6.0.1.tgz#3783b2b3fe1eec471133b51e0da1e5bb1a17b15c"
+  integrity sha512-2Kf8V/t6+38eTzrQL01DO+uYaflpK9EDHuXtMEywiZDXJLqSwI/MXvpBqY9zs/g0fvgF1iakOdz60CGbXPfi0w==
 
 "@fontsource/noto-sans-kr@5.3.2":
   version "5.3.2"
