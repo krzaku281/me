@@ -94,8 +94,7 @@ function parseFaces(family: Family): Face[] {
 		faces.push({
 			family,
 			name: `${family} ${faces.length}`,
-			// Satori reads woff, not woff2
-			file: resolve(root(pkg), 'files', `${file}.woff`),
+			file: resolve(root(pkg), 'files', `${file}.woff2`),
 			ranges: range.split(',').map((part) => {
 				const [from, to] = part.trim().replace(/^U\+/i, '').split('-');
 				return [Number.parseInt(from, 16), Number.parseInt(to ?? from, 16)];
