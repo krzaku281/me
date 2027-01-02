@@ -282,10 +282,10 @@
   resolved "https://registry.yarnpkg.com/@fontsource/noto-sans-mono/-/noto-sans-mono-5.3.1.tgz#2def8228afee622f6072987448b4536f484b8704"
   integrity sha512-uxrJ5uV9J/5Z0B2N2Qt3XfyzH8zzmYpENXkpLqtPxLlpD12o1Ri/9ngUtPWkzqqVMy+TUOsnFW6WWAb83w9kpQ==
 
-"@fontsource/noto-sans-sc@5.3.2":
-  version "5.3.2"
-  resolved "https://registry.yarnpkg.com/@fontsource/noto-sans-sc/-/noto-sans-sc-5.3.2.tgz#768269adb22c1426adc1cfe8fdc4ecd77eeb9374"
-  integrity sha512-xtDKISO6CeW/gY7TlhAl6DGonszf4cxSqUyqeEOev+JjnKyJBVvnGq9ldXCyypcO3np86qI48Y8EYSwQ++sj2w==
+"@fontsource/noto-sans-sc@6.0.1":
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/noto-sans-sc/-/noto-sans-sc-6.0.1.tgz#95d139f1316551a25919befd05a52e535b3d5bbb"
+  integrity sha512-MDEIbVEUVNUFjF5cX1UgdPS7vdYVans8DOZl2K44C6WYP6af/u+3bOBKNdrIywq1ovhHo+fQIrnGxHKzHd6nig==
 
 "@fontsource/noto-sans-thai@5.3.1":
   version "5.3.1"
