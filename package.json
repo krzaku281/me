@@ -36,7 +36,7 @@
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.1",
 		"@eslint/js": "10.0.1",
-		"@fontsource/fira-mono": "5.3.1",
+		"@fontsource/fira-mono": "6.0.0",
 		"@fontsource/noto-sans-arabic": "5.3.1",
 		"@fontsource/noto-sans-bengali": "5.3.1",
 		"@fontsource/noto-sans-devanagari": "6.0.0",
