@@ -247,10 +247,10 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
-"@fontsource/fira-mono@5.3.1":
-  version "5.3.1"
-  resolved "https://registry.yarnpkg.com/@fontsource/fira-mono/-/fira-mono-5.3.1.tgz#4e49c9251d8a349e7992124910ef97076eb38893"
-  integrity sha512-RQ+cZ3Os9Qh7TQGZJbB8DWik5KaBOdD06IwY6W3SDcdfKL0gT0akCZ7Ly81xrq4O0Hl3Y9HMUXx+h4DwEAABEg==
+"@fontsource/fira-mono@6.0.0":
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/@fontsource/fira-mono/-/fira-mono-6.0.0.tgz#d05ce37083d979c30370c754565ff11e843a17d4"
+  integrity sha512-7LUjN4PAdBYfbcf0Z9TgQ9yj5xZsXPv+a12PfQUGDWWOF4dRoy4fk2yhMWoQ5X1ZHIehAh5sO4u4nxC1sY7Ugw==
 
 "@fontsource/noto-sans-arabic@5.3.1":
   version "5.3.1"
